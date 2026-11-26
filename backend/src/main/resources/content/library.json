@@ -1,0 +1,123 @@
+[
+ {
+  "group": "Referências gerais",
+  "links": [
+   {
+    "name": "OWASP DevSecOps Guideline",
+    "url": "https://owasp.org/www-project-devsecops-guideline/"
+   },
+   {
+    "name": "OWASP Top 10",
+    "url": "https://owasp.org/www-project-top-ten/"
+   },
+   {
+    "name": "OWASP Cheat Sheet Series",
+    "url": "https://cheatsheetseries.owasp.org/"
+   },
+   {
+    "name": "NIST SSDF",
+    "url": "https://csrc.nist.gov/projects/ssdf"
+   },
+   {
+    "name": "SLSA",
+    "url": "https://slsa.dev/"
+   },
+   {
+    "name": "CNCF",
+    "url": "https://www.cncf.io/"
+   }
+  ]
+ },
+ {
+  "group": "Linux e Git",
+  "links": [
+   {
+    "name": "The Linux Command Line (livro gratuito)",
+    "url": "https://linuxcommand.org/tlcl.php"
+   },
+   {
+    "name": "Microsoft: instalar o WSL",
+    "url": "https://learn.microsoft.com/windows/wsl/install"
+   },
+   {
+    "name": "Pro Git",
+    "url": "https://git-scm.com/book"
+   },
+   {
+    "name": "GitHub: SSH",
+    "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh"
+   }
+  ]
+ },
+ {
+  "group": "CI/CD",
+  "links": [
+   {
+    "name": "GitHub Actions",
+    "url": "https://docs.github.com/en/actions"
+   },
+   {
+    "name": "GitLab CI/CD",
+    "url": "https://docs.gitlab.com/ci/"
+   },
+   {
+    "name": "Jenkins",
+    "url": "https://www.jenkins.io/doc/"
+   }
+  ]
+ },
+ {
+  "group": "Ferramentas de segurança",
+  "links": [
+   {
+    "name": "Semgrep",
+    "url": "https://semgrep.dev/docs/"
+   },
+   {
+    "name": "SonarQube",
+    "url": "https://docs.sonarsource.com/"
+   },
+   {
+    "name": "OWASP ZAP",
+    "url": "https://www.zaproxy.org/docs/"
+   },
+   {
+    "name": "Gitleaks",
+    "url": "https://github.com/gitleaks/gitleaks"
+   },
+   {
+    "name": "Trivy",
+    "url": "https://trivy.dev/"
+   },
+   {
+    "name": "Checkov",
+    "url": "https://www.checkov.io/"
+   },
+   {
+    "name": "Sigstore e Cosign",
+    "url": "https://docs.sigstore.dev/"
+   }
+  ]
+ },
+ {
+  "group": "Containers e infraestrutura",
+  "links": [
+   {
+    "name": "Docker",
+    "url": "https://docs.docker.com/"
+   },
+   {
+    "name": "Kubernetes",
+    "url": "https://kubernetes.io/docs/"
+   },
+   {
+    "name": "Terraform",
+    "url": "https://developer.hashicorp.com/terraform/docs"
+   },
+   {
+    "name": "Vault",
+    "url": "https://developer.hashicorp.com/vault/docs"
+   }
+  ]
+ }
+]

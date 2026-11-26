@@ -1,0 +1,44 @@
+{
+ "devops": {
+  "t": "O que é DevOps em 15 minutos",
+  "lang": "Português (Brasil)",
+  "dur": "15 min",
+  "u": "https://www.youtube.com/watch?v=03aGcqlfP6s",
+  "why": "Reforça a secção 1: porque nasceu o DevOps e o que muda numa equipa."
+ },
+ "cicd": {
+  "t": "CI/CD Explained (TechWorld with Nana)",
+  "lang": "Inglês, com legendas automáticas",
+  "dur": "",
+  "u": "https://www.youtube.com/watch?v=AknbizcLq4w",
+  "why": "Exemplos reais de CI, Continuous Delivery e Continuous Deployment. Vê com a tabela da secção 3 ao lado."
+ },
+ "devsecops": {
+  "t": "EveryOps in 1 Minute: What is DevSecOps?",
+  "lang": "Inglês",
+  "dur": "1 min",
+  "u": "https://www.youtube.com/watch?v=INYj9Tu4GcI",
+  "why": "Resumo muito curto do porquê do shift left. Bom para fixar a ideia."
+ },
+ "devsecops2": {
+  "t": "DevSecOps: Shifting Security Left in Modern DevOps Pipelines",
+  "lang": "Inglês",
+  "dur": "",
+  "u": "https://www.youtube.com/watch?v=8s4ByoTaEhY",
+  "why": "Explica o que significa trazer a segurança para o início da pipeline. Complementa as secções 4 e 5."
+ },
+ "wsl": {
+  "t": "WSL2: Como Instalar Linux no Windows 11 (Tutorial Definitivo)",
+  "lang": "Português (Brasil)",
+  "dur": "",
+  "u": "https://www.youtube.com/watch?v=CpeM_t-In_w",
+  "why": "Mostra no ecrã a instalação do Ubuntu com WSL2, o passo 1 do laboratório."
+ },
+ "ssh": {
+  "t": "Como configurar chave SSH no GitHub (WSL2, Ubuntu)",
+  "lang": "Português (Brasil)",
+  "dur": "",
+  "u": "https://www.youtube.com/watch?v=dWj3JEpM6nQ",
+  "why": "Os passos 5 e 6 do laboratório feitos em WSL2. O vídeo usa uma versão mais antiga do Ubuntu, mas os comandos são os mesmos; usa a chave ed25519 como no laboratório."
+ }
+}

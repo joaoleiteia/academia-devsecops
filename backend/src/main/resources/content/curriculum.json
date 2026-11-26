@@ -1,0 +1,228 @@
+{
+ "start": "2026-12-01",
+ "modules": [
+  {
+   "id": 0,
+   "t": "Fundamentos técnicos",
+   "d": "Linux, redes, criptografia aplicada e Git: a base que o diagnóstico mostrou ser necessária.",
+   "ls": [
+    "DevSecOps: visão geral e preparação do laboratório",
+    "Linux: sistema de ficheiros e navegação",
+    "Linux: utilizadores, grupos e permissões",
+    "Linux: processos, serviços e logs",
+    "Bash scripting para automação",
+    "Redes: TCP/IP, endereçamento e portas",
+    "Redes: DNS, HTTP e HTTPS",
+    "Criptografia aplicada: hashing, chaves, TLS e certificados",
+    "Git em profundidade: modelo interno, branches e merges",
+    "Revisão e teste de consolidação do Módulo 0"
+   ]
+  },
+  {
+   "id": 1,
+   "t": "Fundamentos de DevSecOps",
+   "d": "Cultura, ciclo de vida seguro e modelação de ameaças.",
+   "ls": [
+    "DevOps: cultura, ciclo de vida e CI/CD",
+    "DevSecOps e Shift Left",
+    "Secure Software Development Lifecycle",
+    "Princípios de segurança: menor privilégio, defesa em profundidade, zero trust",
+    "Threat Modeling com STRIDE",
+    "OWASP: projetos de referência e boas práticas"
+   ]
+  },
+  {
+   "id": 2,
+   "t": "Git e segurança do código",
+   "d": "Repositórios, revisão de código, assinatura e segredos.",
+   "ls": [
+    "GitHub e GitLab: pull requests, merge requests e code review",
+    "Branching strategies e branch protection rules",
+    "Commit signing com SSH e GPG",
+    "Gestão de secrets e proteção de credenciais",
+    "Secret scanning e pre-commit hooks com Gitleaks",
+    "Segurança de repositórios: permissões, CODEOWNERS e auditoria"
+   ]
+  },
+  {
+   "id": 3,
+   "t": "CI/CD e automação",
+   "d": "Pipelines em GitHub Actions, GitLab CI e Jenkins, e o seu hardening.",
+   "ls": [
+    "Arquitetura de CI/CD e YAML",
+    "GitHub Actions: workflows, jobs e steps",
+    "GitLab CI/CD: stages, jobs e runners",
+    "Jenkins: pipelines declarativas",
+    "Runners, executors e isolamento de pipelines",
+    "Permissões, tokens e proteção de variáveis",
+    "Artefactos e caches seguros",
+    "Pipeline hardening"
+   ],
+   "p": 1
+  },
+  {
+   "id": 4,
+   "t": "Application Security",
+   "d": "OWASP Top 10, SAST, DAST, SCA e security gates.",
+   "ls": [
+    "OWASP Top 10: parte 1",
+    "OWASP Top 10: parte 2",
+    "SAST com Semgrep",
+    "SonarQube e code quality",
+    "SCA e dependency scanning",
+    "DAST com OWASP ZAP",
+    "IAST e comparação de técnicas de teste",
+    "CVE, CVSS e gestão de vulnerabilidades",
+    "Security gates na pipeline",
+    "Revisão e teste de consolidação do Módulo 4"
+   ],
+   "p": 2
+  },
+  {
+   "id": 5,
+   "t": "Container security",
+   "d": "Docker seguro, scanning, SBOM e runtime.",
+   "ls": [
+    "Fundamentos de Docker",
+    "Dockerfiles seguros e multi-stage builds",
+    "Scanning de imagens com Trivy",
+    "SBOM de imagens",
+    "Registries e gestão de imagens",
+    "Assinatura de imagens: introdução",
+    "Segurança em runtime: capabilities e seccomp",
+    "Container hardening e revisão"
+   ],
+   "p": 3
+  },
+  {
+   "id": 6,
+   "t": "Infrastructure security",
+   "d": "Cloud, Terraform, Kubernetes e policy as code.",
+   "ls": [
+    "Fundamentos de cloud e IAM",
+    "Infrastructure as Code com Terraform",
+    "IaC scanning com Checkov",
+    "Terrascan e outras ferramentas de IaC scanning",
+    "Fundamentos de Kubernetes",
+    "Kubernetes RBAC",
+    "Network Policies",
+    "Secrets management",
+    "Policy as Code",
+    "Admission controllers e revisão"
+   ]
+  },
+  {
+   "id": 7,
+   "t": "Software supply chain security",
+   "d": "SLSA, SBOM, proveniência e Sigstore.",
+   "ls": [
+    "Ataques à cadeia de fornecimento: dependency confusion e typosquatting",
+    "SLSA Framework",
+    "SBOM: SPDX e CycloneDX",
+    "Provenance e attestations",
+    "Sigstore e Cosign",
+    "Verificação de integridade no deployment"
+   ],
+   "p": 4
+  },
+  {
+   "id": 8,
+   "t": "Segurança avançada de pipelines",
+   "d": "Atacar e defender a própria pipeline.",
+   "ls": [
+    "Pipeline threat modeling e superfície de ataque de CI/CD",
+    "Pipeline injection e poisoned pipeline execution",
+    "Comprometimento de runners",
+    "Token abuse e privilege escalation",
+    "Autenticação OIDC",
+    "Secure build environments",
+    "Security monitoring de pipelines",
+    "Incident response em CI/CD"
+   ]
+  },
+  {
+   "id": 9,
+   "t": "Governance, compliance e auditoria",
+   "d": "NIST SSDF, OWASP SAMM, ISO 27001 e métricas.",
+   "ls": [
+    "Security policies, NIST SSDF e OWASP SAMM",
+    "ISO 27001 e compliance em CI/CD",
+    "Evidências de auditoria e security metrics",
+    "Risk management e reporting"
+   ]
+  },
+  {
+   "id": 10,
+   "t": "Projeto final",
+   "d": "Solução empresarial de DevSecOps, do commit ao deployment.",
+   "ls": [
+    "Requisitos e arquitetura do projeto final",
+    "Implementação: repositório e pipeline base",
+    "Implementação: controlos AppSec e containers",
+    "Implementação: infraestrutura e supply chain",
+    "Monitorização, evidências e documentação",
+    "Apresentação e avaliação final"
+   ],
+   "p": 5
+  }
+ ],
+ "projects": [
+  {
+   "id": 1,
+   "t": "Construção de uma pipeline CI/CD",
+   "after": 3,
+   "d": "Pipeline funcional em GitHub Actions para uma aplicação simples: build, testes, artefacto e deploy num ambiente de teste.",
+   "req": [
+    "Workflow com pelo menos 3 jobs dependentes",
+    "Permissões mínimas do token declaradas",
+    "Actions fixadas por SHA",
+    "README com diagrama da pipeline"
+   ]
+  },
+  {
+   "id": 2,
+   "t": "Implementação de DevSecOps",
+   "after": 4,
+   "d": "Acrescentar SAST, SCA, secret scanning e DAST à pipeline do Projeto 1, com security gates.",
+   "req": [
+    "Semgrep, scanning de dependências, Gitleaks e OWASP ZAP integrados",
+    "Gate que falha o build em achados críticos",
+    "Relatório de vulnerabilidades encontradas e corrigidas"
+   ]
+  },
+  {
+   "id": 3,
+   "t": "Container security",
+   "after": 5,
+   "d": "Construir imagens Docker endurecidas, analisá-las, gerar SBOM e aplicar controlos.",
+   "req": [
+    "Imagem multi-stage, sem root",
+    "Scan Trivy na pipeline com gate",
+    "SBOM gerado e guardado como artefacto"
+   ]
+  },
+  {
+   "id": 4,
+   "t": "Supply chain security",
+   "after": 7,
+   "d": "Assinatura de artefactos, verificação de integridade e proveniência.",
+   "req": [
+    "Imagem assinada com Cosign",
+    "Attestation de proveniência",
+    "Verificação da assinatura antes do deploy"
+   ]
+  },
+  {
+   "id": 5,
+   "t": "Enterprise DevSecOps pipeline",
+   "after": 10,
+   "d": "Pipeline completa com controlos desde o código até ao deployment, monitorização e evidências de auditoria.",
+   "req": [
+    "Integra todos os controlos dos projetos 1 a 4",
+    "IaC com scanning e policy as code",
+    "Autenticação OIDC sem segredos de longa duração",
+    "Dossier de evidências e métricas"
+   ]
+  }
+ ]
+}

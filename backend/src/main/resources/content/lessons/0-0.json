@@ -1,0 +1,283 @@
+{
+ "intro": "<h2>Apresentação do tema</h2><p>Esta aula abre a formação com duas coisas: perceber o que é DevSecOps e porque existe, e montar o ambiente Linux onde vais fazer todos os laboratórios até ao fim do percurso.</p>\n<h3>Objetivos de aprendizagem</h3><ul><li>Explicar o problema que o DevOps resolveu e o que o DevSecOps acrescenta.</li><li>Distinguir Continuous Integration, Continuous Delivery e Continuous Deployment.</li><li>Descrever o conceito de shift left e os seus limites.</li><li>Associar um controlo de segurança a cada fase de uma pipeline.</li><li>Ter um ambiente Ubuntu funcional, com Git configurado, chave SSH e um repositório de portefólio publicado.</li></ul>\n<h3>Contexto profissional</h3><p>Numa empresa, um engenheiro DevSecOps raramente escreve a funcionalidade de negócio. O trabalho dele é garantir que <em>todas</em> as alterações de <em>todas</em> as equipas passam por verificações automáticas antes de chegar a produção, sem travar as entregas. Isso exige perceber ao mesmo tempo desenvolvimento, operações e segurança.</p>\n<h3>Porque importa</h3><p>Hoje as empresas fazem deploy várias vezes por dia. Uma revisão manual de segurança no fim do projeto deixou de ser possível. Ou a segurança é automatizada e integrada no fluxo, ou fica para trás. É esse o espaço profissional que vais ocupar.</p>",
+ "theory": "<div class=\"note\">Esta parte tem 4 vídeos curtos ao longo do texto. Lê cada secção e vê o vídeo indicado logo a seguir. Os vídeos abrem no YouTube.</div><h2>1. Do muro entre equipas ao DevOps</h2><p>Durante muito tempo, desenvolvimento e operações eram departamentos separados com objetivos opostos. Os developers eram avaliados por entregar funcionalidades; as operações, por manter os sistemas estáveis. Cada entrega era um \"atirar por cima do muro\", com deploys raros, grandes e arriscados.</p><p>O movimento DevOps ganhou nome por volta de 2009, com as primeiras conferências DevOpsDays organizadas por Patrick Debois. A ideia central: uma só equipa responsável pelo software desde o código até à produção, apoiada em automação. Um modelo útil para o resumir é <strong>CALMS</strong>: Culture, Automation, Lean, Measurement, Sharing.</p>\n[[video:devops]]<h2>2. O ciclo DevOps</h2><p>O ciclo tem oito fases: Plan, Code, Build, Test, Release, Deploy, Operate e Monitor. A monitorização alimenta o planeamento seguinte, e o ciclo repete-se continuamente, em entregas pequenas.</p>\n<h2>3. CI, CD e Continuous Deployment</h2><div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Prática</th><th>O que automatiza</th><th>Quem decide ir para produção</th></tr></thead><tbody>\n<tr><td>Continuous Integration</td><td>Cada commit é integrado no ramo principal, compilado e testado automaticamente.</td><td>Ninguém: ainda não há deploy.</td></tr>\n<tr><td>Continuous Delivery</td><td>O software fica sempre num estado pronto a lançar; o deploy em staging é automático.</td><td>Uma pessoa aprova o deploy em produção.</td></tr>\n<tr><td>Continuous Deployment</td><td>Tudo o que passa nos testes vai automaticamente para produção.</td><td>A pipeline, sem intervenção humana.</td></tr></tbody></table></div>\n<p>Uma <strong>pipeline</strong> é a sequência automatizada de stages que uma alteração percorre. Ferramentas como GitHub Actions, GitLab CI/CD e Jenkins executam-na.</p>\n[[video:cicd]]<h2>4. O que o DevSecOps acrescenta</h2><p>O DevOps acelerou as entregas, mas a segurança continuou muitas vezes a ser uma fase final, feita por outra equipa. Com deploys diários, essa fase tornou-se um gargalo ou foi simplesmente saltada. O DevSecOps integra a segurança no próprio fluxo: controlos automáticos em cada fase e responsabilidade partilhada por todos.</p>\n<p><strong>Shift left</strong> significa mover as verificações para o início do ciclo (para a esquerda na linha do tempo). Um problema encontrado no editor custa minutos; o mesmo problema em produção pode custar um incidente. Mas shift left não substitui a monitorização em produção: alguns problemas só aparecem em runtime, por isso também se fala em <em>shift right</em>.</p>\n<div class=\"note\">O DevSecOps não é uma ferramenta nem uma equipa. É uma forma de trabalhar em que a segurança é um requisito como os testes: automatizada, visível e com dono.</div>\n[[video:devsecops]][[video:devsecops2]]<h2>5. Controlos por fase</h2><div class=\"scroll\"><table class=\"stack\"><thead><tr><th>Fase</th><th>Controlo</th><th>Exemplo de ferramenta</th><th>Módulo</th></tr></thead><tbody>\n<tr><td>Pre-commit</td><td>Impedir segredos no código</td><td>Gitleaks</td><td>2</td></tr>\n<tr><td>Pull request</td><td>Code review, análise estática (SAST)</td><td>Semgrep, SonarQube</td><td>2, 4</td></tr>\n<tr><td>Build</td><td>Vulnerabilidades em dependências (SCA), SBOM</td><td>Trivy, Dependabot</td><td>4, 7</td></tr>\n<tr><td>Package</td><td>Vulnerabilidades na imagem de container</td><td>Trivy</td><td>5</td></tr>\n<tr><td>Infraestrutura</td><td>Más configurações em IaC</td><td>Checkov</td><td>6</td></tr>\n<tr><td>Deploy</td><td>Assinatura e verificação, políticas</td><td>Cosign, Kyverno</td><td>6, 7</td></tr>\n<tr><td>Runtime</td><td>Deteção de comportamento anómalo</td><td>Falco, logs</td><td>5, 8</td></tr></tbody></table></div>\n<p>Um <strong>security gate</strong> é um ponto onde a pipeline pára se um controlo encontrar algo acima de um limite definido (por exemplo, uma vulnerabilidade crítica).</p>\n<h2>6. Casos reais</h2><ul><li><strong>Codecov (2021):</strong> atacantes alteraram o script de upload que milhares de pipelines descarregavam e executavam. O script modificado enviava para fora as variáveis de ambiente das pipelines, incluindo credenciais. Lição: a própria pipeline é um alvo, e executar scripts descarregados sem verificar integridade é perigoso.</li><li><strong>SolarWinds (2020):</strong> o sistema de build foi comprometido e código malicioso foi inserido em atualizações assinadas e distribuídas a clientes. Lição: proteger o ambiente de build e a cadeia de fornecimento (Módulos 7 e 8).</li><li><strong>Uber (2016):</strong> credenciais de cloud guardadas num repositório de código permitiram o acesso a dados de milhões de utilizadores. Lição: segredos nunca vão para o repositório (Módulo 2).</li></ul>\n<h2>7. Erros comuns</h2><ul><li>Achar que DevSecOps é comprar ferramentas. Sem processo e dono, os alertas são ignorados.</li><li>Bloquear a pipeline por qualquer alerta. Gera fadiga e as equipas contornam os controlos. Os gates devem começar por achados graves.</li><li>Correr scans sem ninguém responsável por tratar os resultados.</li><li>Dar à pipeline permissões totais \"para funcionar\". A pipeline é um dos sistemas mais privilegiados de uma empresa.</li></ul>\n<h2>8. Porque começamos pelo Linux</h2><p>Os runners de CI, os containers e a maioria dos servidores cloud correm Linux. Tudo o que vais configurar nesta formação acontece num terminal Linux. Por isso o laboratório de hoje monta esse ambiente, e as próximas aulas aprofundam-no.</p>\n<h3>Documentação oficial</h3><ul><li><a href=\"https://owasp.org/www-project-devsecops-guideline/\">OWASP DevSecOps Guideline</a></li><li><a href=\"https://csrc.nist.gov/projects/ssdf\">NIST Secure Software Development Framework (SSDF)</a></li><li><a href=\"https://learn.microsoft.com/windows/wsl/install\">Microsoft: instalar o WSL</a></li><li><a href=\"https://git-scm.com/book\">Pro Git</a></li><li><a href=\"https://docs.github.com/en/authentication/connecting-to-github-with-ssh\">GitHub: ligar com SSH</a></li></ul>",
+ "slides": [
+  {
+   "k": "Aula 0.1",
+   "t": "DevSecOps: visão geral e preparação do laboratório",
+   "b": "<p class=\"muted\">Módulo 0, Fundamentos técnicos.</p><div class=\"two\"><div><p><strong>Hoje vais:</strong></p><ul><li>perceber o problema que o DevOps resolveu</li><li>ver onde a segurança entra na pipeline</li><li>montar o teu laboratório Linux</li></ul></div><div><p><strong>No fim tens:</strong></p><ul><li>Ubuntu a funcionar</li><li>Git e SSH configurados</li><li>repositório de portefólio no GitHub</li></ul></div></div>"
+  },
+  {
+   "k": "Contexto",
+   "t": "O muro entre Dev e Ops",
+   "b": "<svg viewBox=\"0 0 860 220\" role=\"img\" aria-label=\"Silos versus equipa DevOps\">\n<rect x=\"10\" y=\"30\" width=\"170\" height=\"80\" rx=\"10\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"95\" y=\"76\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"17\">Desenvolvimento</text>\n<rect x=\"210\" y=\"16\" width=\"14\" height=\"110\" fill=\"#ff5c8a\"/><text x=\"217\" y=\"148\" text-anchor=\"middle\" fill=\"#ff5c8a\" font-size=\"13\">muro</text>\n<rect x=\"254\" y=\"30\" width=\"170\" height=\"80\" rx=\"10\" fill=\"#1b2f55\" stroke=\"#ff5c8a\"/><text x=\"339\" y=\"76\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"17\">Operações</text>\n<text x=\"217\" y=\"186\" text-anchor=\"middle\" fill=\"#b9cde3\" font-size=\"14\">\"funciona na minha máquina\"</text>\n<rect x=\"500\" y=\"30\" width=\"350\" height=\"80\" rx=\"10\" fill=\"#143c69\" stroke=\"#7be0b0\"/><text x=\"675\" y=\"66\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"17\">Uma equipa, responsabilidade partilhada</text><text x=\"675\" y=\"92\" text-anchor=\"middle\" fill=\"#b9cde3\" font-size=\"14\">automação, métricas, feedback</text>\n<text x=\"675\" y=\"150\" text-anchor=\"middle\" fill=\"#7be0b0\" font-size=\"15\">DevSecOps: a segurança entra nesta caixa</text></svg><p>Objetivos opostos (velocidade contra estabilidade) davam deploys raros e arriscados. O DevOps junta as duas responsabilidades numa equipa, apoiada em automação.</p>"
+  },
+  {
+   "k": "Modelo",
+   "t": "CALMS: os cinco pilares do DevOps",
+   "b": "<div class=\"scroll\"><table><tbody><tr><th>Culture</th><td>responsabilidade partilhada, sem culpabilizar</td></tr><tr><th>Automation</th><td>build, testes e deploy automáticos</td></tr><tr><th>Lean</th><td>entregas pequenas e frequentes</td></tr><tr><th>Measurement</th><td>métricas: frequência de deploy, tempo de recuperação</td></tr><tr><th>Sharing</th><td>conhecimento e ferramentas partilhados</td></tr></tbody></table></div>"
+  },
+  {
+   "k": "Ciclo",
+   "t": "As oito fases do ciclo DevOps",
+   "b": "<svg viewBox=\"0 0 860 210\" role=\"img\" aria-label=\"Ciclo DevOps em oito fases\">\n<defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#8fd3ff\"/></marker></defs>\n<g><rect x=\"8\" y=\"40\" width=\"92\" height=\"56\" rx=\"10\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"54\" y=\"74\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\" font-family=\"Hanken Grotesk\">Plan</text><line x1=\"100\" y1=\"68\" x2=\"112\" y2=\"68\" stroke=\"#8fd3ff\" stroke-width=\"2\" marker-end=\"url(#ar)\"/></g><g><rect x=\"114\" y=\"40\" width=\"92\" height=\"56\" rx=\"10\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"160\" y=\"74\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\" font-family=\"Hanken Grotesk\">Code</text><line x1=\"206\" y1=\"68\" x2=\"218\" y2=\"68\" stroke=\"#8fd3ff\" stroke-width=\"2\" marker-end=\"url(#ar)\"/></g><g><rect x=\"220\" y=\"40\" width=\"92\" height=\"56\" rx=\"10\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"266\" y=\"74\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\" font-family=\"Hanken Grotesk\">Build</text><line x1=\"312\" y1=\"68\" x2=\"324\" y2=\"68\" stroke=\"#8fd3ff\" stroke-width=\"2\" marker-end=\"url(#ar)\"/></g><g><rect x=\"326\" y=\"40\" width=\"92\" height=\"56\" rx=\"10\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"372\" y=\"74\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\" font-family=\"Hanken Grotesk\">Test</text><line x1=\"418\" y1=\"68\" x2=\"430\" y2=\"68\" stroke=\"#8fd3ff\" stroke-width=\"2\" marker-end=\"url(#ar)\"/></g><g><rect x=\"432\" y=\"40\" width=\"92\" height=\"56\" rx=\"10\" fill=\"#1b2f55\" stroke=\"#ff5c8a\"/><text x=\"478\" y=\"74\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\" font-family=\"Hanken Grotesk\">Release</text><line x1=\"524\" y1=\"68\" x2=\"536\" y2=\"68\" stroke=\"#8fd3ff\" stroke-width=\"2\" marker-end=\"url(#ar)\"/></g><g><rect x=\"538\" y=\"40\" width=\"92\" height=\"56\" rx=\"10\" fill=\"#1b2f55\" stroke=\"#ff5c8a\"/><text x=\"584\" y=\"74\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\" font-family=\"Hanken Grotesk\">Deploy</text><line x1=\"630\" y1=\"68\" x2=\"642\" y2=\"68\" stroke=\"#8fd3ff\" stroke-width=\"2\" marker-end=\"url(#ar)\"/></g><g><rect x=\"644\" y=\"40\" width=\"92\" height=\"56\" rx=\"10\" fill=\"#1b2f55\" stroke=\"#ff5c8a\"/><text x=\"690\" y=\"74\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\" font-family=\"Hanken Grotesk\">Operate</text><line x1=\"736\" y1=\"68\" x2=\"748\" y2=\"68\" stroke=\"#8fd3ff\" stroke-width=\"2\" marker-end=\"url(#ar)\"/></g><g><rect x=\"750\" y=\"40\" width=\"92\" height=\"56\" rx=\"10\" fill=\"#1b2f55\" stroke=\"#ff5c8a\"/><text x=\"796\" y=\"74\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\" font-family=\"Hanken Grotesk\">Monitor</text></g>\n<path d=\"M800 100 C800 170 60 170 60 104\" fill=\"none\" stroke=\"#8fd3ff\" stroke-width=\"2\" stroke-dasharray=\"6 5\" marker-end=\"url(#ar)\"/>\n<text x=\"230\" y=\"24\" text-anchor=\"middle\" fill=\"#8fd3ff\" font-size=\"14\" font-family=\"Hanken Grotesk\">Dev</text>\n<text x=\"650\" y=\"24\" text-anchor=\"middle\" fill=\"#ff5c8a\" font-size=\"14\" font-family=\"Hanken Grotesk\">Ops</text>\n<text x=\"430\" y=\"195\" text-anchor=\"middle\" fill=\"#b9cde3\" font-size=\"14\" font-family=\"Hanken Grotesk\">feedback contínuo volta ao planeamento</text></svg><p>Cada fase é uma oportunidade para um controlo de segurança. Isso é o que vamos explorar nos módulos seguintes.</p>"
+  },
+  {
+   "k": "Definições",
+   "t": "CI, Continuous Delivery e Continuous Deployment",
+   "b": "<div class=\"two\"><div class=\"card\"><strong>CI</strong><p class=\"small\">Cada commit é integrado, compilado e testado automaticamente.</p></div><div class=\"card\"><strong>Continuous Delivery</strong><p class=\"small\">Sempre pronto a lançar. Uma pessoa aprova a produção.</p></div><div class=\"card\"><strong>Continuous Deployment</strong><p class=\"small\">Passou nos testes, vai para produção, sem intervenção humana.</p></div></div><p class=\"muted small\">Quanto mais automático o deploy, mais os controlos automáticos de segurança têm de ser fiáveis.</p>"
+  },
+  {
+   "k": "Conceito",
+   "t": "DevSecOps: segurança como parte do fluxo",
+   "b": "<div class=\"two\"><div><p><strong>Antes</strong></p><ul><li>revisão de segurança no fim</li><li>equipa separada</li><li>gargalo ou fase saltada</li></ul></div><div><p><strong>DevSecOps</strong></p><ul><li>controlos automáticos em cada fase</li><li>todos são responsáveis</li><li>feedback em minutos, no pull request</li></ul></div></div>"
+  },
+  {
+   "k": "Conceito",
+   "t": "Shift left (e shift right)",
+   "b": "<svg viewBox=\"0 0 860 240\" role=\"img\" aria-label=\"Shift left: quanto mais tarde se encontra um problema, mais caro é corrigi-lo\">\n<line x1=\"60\" y1=\"190\" x2=\"830\" y2=\"190\" stroke=\"#b9cde3\"/><line x1=\"60\" y1=\"190\" x2=\"60\" y2=\"20\" stroke=\"#b9cde3\"/>\n<text x=\"120\" y=\"214\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Design</text><text x=\"290\" y=\"214\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Código</text><text x=\"460\" y=\"214\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Build</text><text x=\"630\" y=\"214\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Teste</text><text x=\"800\" y=\"214\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Produção</text>\n<path d=\"M90 180 C300 175 520 150 790 40\" fill=\"none\" stroke=\"#ff5c8a\" stroke-width=\"4\"/>\n<text x=\"70\" y=\"14\" fill=\"#b9cde3\" font-size=\"13\">esforço e custo de correção</text>\n<path d=\"M600 112 L300 112\" stroke=\"#8fd3ff\" stroke-width=\"3\" marker-end=\"url(#ar2)\"/><defs><marker id=\"ar2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#8fd3ff\"/></marker></defs>\n<text x=\"450\" y=\"100\" text-anchor=\"middle\" fill=\"#8fd3ff\" font-size=\"16\">shift left: verificar mais cedo</text></svg><p>Verificar cedo é mais barato. Mas alguns problemas só aparecem em produção, por isso a monitorização em runtime continua essencial.</p>"
+  },
+  {
+   "k": "Arquitetura",
+   "t": "Um controlo em cada stage",
+   "b": "<svg viewBox=\"0 0 860 210\" role=\"img\" aria-label=\"Controlos de segurança em cada fase da pipeline\">\n<g><rect x=\"6\" y=\"30\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"61\" y=\"61\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Pre-commit</text><line x1=\"61\" y1=\"80\" x2=\"61\" y2=\"110\" stroke=\"#ff5c8a\" stroke-width=\"2\"/><rect x=\"6\" y=\"110\" width=\"110\" height=\"58\" rx=\"9\" fill=\"#2b1530\" stroke=\"#ff5c8a\"/><text x=\"61\" y=\"135\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">Deteção de</text><text x=\"61\" y=\"155\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">segredos</text></g><g><rect x=\"128\" y=\"30\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"183\" y=\"61\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Pull request</text><line x1=\"183\" y1=\"80\" x2=\"183\" y2=\"110\" stroke=\"#ff5c8a\" stroke-width=\"2\"/><rect x=\"128\" y=\"110\" width=\"110\" height=\"58\" rx=\"9\" fill=\"#2b1530\" stroke=\"#ff5c8a\"/><text x=\"183\" y=\"135\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">Code review</text><text x=\"183\" y=\"155\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">SAST</text></g><g><rect x=\"250\" y=\"30\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"305\" y=\"61\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Build</text><line x1=\"305\" y1=\"80\" x2=\"305\" y2=\"110\" stroke=\"#ff5c8a\" stroke-width=\"2\"/><rect x=\"250\" y=\"110\" width=\"110\" height=\"58\" rx=\"9\" fill=\"#2b1530\" stroke=\"#ff5c8a\"/><text x=\"305\" y=\"135\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">SCA</text><text x=\"305\" y=\"155\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">SBOM</text></g><g><rect x=\"372\" y=\"30\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"427\" y=\"61\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Package</text><line x1=\"427\" y1=\"80\" x2=\"427\" y2=\"110\" stroke=\"#ff5c8a\" stroke-width=\"2\"/><rect x=\"372\" y=\"110\" width=\"110\" height=\"58\" rx=\"9\" fill=\"#2b1530\" stroke=\"#ff5c8a\"/><text x=\"427\" y=\"135\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">Scan da</text><text x=\"427\" y=\"155\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">imagem</text></g><g><rect x=\"494\" y=\"30\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"549\" y=\"61\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Infra</text><line x1=\"549\" y1=\"80\" x2=\"549\" y2=\"110\" stroke=\"#ff5c8a\" stroke-width=\"2\"/><rect x=\"494\" y=\"110\" width=\"110\" height=\"58\" rx=\"9\" fill=\"#2b1530\" stroke=\"#ff5c8a\"/><text x=\"549\" y=\"135\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">IaC scanning</text><text x=\"549\" y=\"155\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\"></text></g><g><rect x=\"616\" y=\"30\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"671\" y=\"61\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Deploy</text><line x1=\"671\" y1=\"80\" x2=\"671\" y2=\"110\" stroke=\"#ff5c8a\" stroke-width=\"2\"/><rect x=\"616\" y=\"110\" width=\"110\" height=\"58\" rx=\"9\" fill=\"#2b1530\" stroke=\"#ff5c8a\"/><text x=\"671\" y=\"135\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">Assinatura</text><text x=\"671\" y=\"155\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">policy</text></g><g><rect x=\"738\" y=\"30\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"793\" y=\"61\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"15\">Runtime</text><line x1=\"793\" y1=\"80\" x2=\"793\" y2=\"110\" stroke=\"#ff5c8a\" stroke-width=\"2\"/><rect x=\"738\" y=\"110\" width=\"110\" height=\"58\" rx=\"9\" fill=\"#2b1530\" stroke=\"#ff5c8a\"/><text x=\"793\" y=\"135\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\">Monitorização</text><text x=\"793\" y=\"155\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12.5\"></text></g>\n<text x=\"430\" y=\"200\" text-anchor=\"middle\" fill=\"#b9cde3\" font-size=\"14\">cada stage tem um controlo automático; os graves bloqueiam o avanço (security gate)</text></svg>"
+  },
+  {
+   "k": "Casos reais",
+   "t": "Quando a pipeline é o alvo",
+   "b": "<div class=\"two\"><div class=\"card\"><strong>Codecov, 2021</strong><p class=\"small\">Script de upload alterado enviava as variáveis de ambiente das pipelines, incluindo credenciais.</p></div><div class=\"card\"><strong>SolarWinds, 2020</strong><p class=\"small\">Sistema de build comprometido inseriu código malicioso em atualizações assinadas.</p></div><div class=\"card\"><strong>Uber, 2016</strong><p class=\"small\">Credenciais de cloud num repositório deram acesso a dados de utilizadores.</p></div></div>"
+  },
+  {
+   "k": "Atenção",
+   "t": "Erros comuns",
+   "b": "<ul><li>DevSecOps não é comprar ferramentas: sem dono, os alertas morrem.</li><li>Bloquear por tudo gera fadiga e contorno dos controlos.</li><li>A pipeline com permissões totais é um alvo de alto valor.</li><li>Segredos no repositório ficam no histórico do Git, mesmo depois de apagados do ficheiro.</li></ul>"
+  },
+  {
+   "k": "Laboratório",
+   "t": "O teu ambiente de trabalho",
+   "b": "<svg viewBox=\"0 0 860 200\" role=\"img\" aria-label=\"Ambiente de laboratório\">\n<rect x=\"10\" y=\"20\" width=\"400\" height=\"160\" rx=\"12\" fill=\"none\" stroke=\"#b9cde3\" stroke-dasharray=\"6 5\"/><text x=\"26\" y=\"44\" fill=\"#b9cde3\" font-size=\"14\">O teu computador (Windows, macOS ou Linux)</text>\n<rect x=\"40\" y=\"64\" width=\"160\" height=\"90\" rx=\"10\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"120\" y=\"100\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\">Ubuntu</text><text x=\"120\" y=\"124\" text-anchor=\"middle\" fill=\"#b9cde3\" font-size=\"13\">WSL2, VM ou nativo</text>\n<rect x=\"230\" y=\"64\" width=\"150\" height=\"90\" rx=\"10\" fill=\"#143c69\" stroke=\"#8fd3ff\"/><text x=\"305\" y=\"100\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\">Git + SSH</text><text x=\"305\" y=\"124\" text-anchor=\"middle\" fill=\"#b9cde3\" font-size=\"13\">chave ed25519</text>\n<line x1=\"200\" y1=\"109\" x2=\"230\" y2=\"109\" stroke=\"#8fd3ff\" stroke-width=\"2\"/>\n<line x1=\"380\" y1=\"109\" x2=\"560\" y2=\"109\" stroke=\"#ff5c8a\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"470\" y=\"98\" text-anchor=\"middle\" fill=\"#ff5c8a\" font-size=\"13\">SSH cifrado</text>\n<rect x=\"560\" y=\"64\" width=\"280\" height=\"90\" rx=\"10\" fill=\"#1b2f55\" stroke=\"#ff5c8a\"/><text x=\"700\" y=\"100\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"16\">GitHub</text><text x=\"700\" y=\"124\" text-anchor=\"middle\" fill=\"#b9cde3\" font-size=\"13\">repositório devsecops-portfolio</text></svg><pre><code>wsl --install -d Ubuntu-24.04   # Windows, PowerShell como administrador\nsudo apt update && sudo apt upgrade -y\nssh-keygen -t ed25519 -C \"o-teu-email\"</code></pre>"
+  },
+  {
+   "k": "Resumo",
+   "t": "O que tens de dominar depois desta aula",
+   "b": "<ul><li>Explicar DevOps e DevSecOps a um colega em dois minutos.</li><li>Distinguir CI, Continuous Delivery e Continuous Deployment.</li><li>Dar um controlo de segurança para cada fase da pipeline.</li><li>Ter o laboratório pronto para a Aula 0.2: Linux, sistema de ficheiros e navegação.</li></ul>"
+  }
+ ],
+ "lab": {
+  "obj": "Montar o ambiente Linux que vais usar em toda a formação e publicar o teu repositório de portefólio no GitHub, autenticado por SSH.",
+  "pre": "Conta no GitHub (gratuita). Cerca de 10 GB livres em disco. Permissões de administrador no teu computador.",
+  "tools": "Ubuntu 24.04 LTS (ou mais recente), Git, OpenSSH, GitHub.",
+  "env": "Windows: WSL2. macOS: uma VM Ubuntu (por exemplo com Multipass ou UTM). Linux: o próprio sistema.",
+  "steps": [
+   {
+    "t": "Instalar o Ubuntu",
+    "v": "wsl",
+    "c": "# Windows: abre o PowerShell como administrador\nwsl --list --online\nwsl --install -d Ubuntu-24.04\n# reinicia quando pedido e cria o teu utilizador Linux",
+    "e": "O WSL2 corre um kernel Linux real numa máquina virtual leve, integrada no Windows. O comando <code>--list --online</code> mostra as distribuições disponíveis; escolhe a LTS mais recente. No macOS, cria uma VM Ubuntu; no Linux salta este passo."
+   },
+   {
+    "t": "Atualizar o sistema",
+    "c": "sudo apt update\nsudo apt upgrade -y",
+    "e": "<code>apt update</code> descarrega a lista de pacotes disponíveis; <code>apt upgrade</code> instala as versões mais recentes, incluindo correções de segurança. Manter o sistema atualizado é o controlo de segurança mais básico que existe."
+   },
+   {
+    "t": "Instalar as ferramentas base",
+    "c": "sudo apt install -y git curl ca-certificates tree\ngit --version",
+    "e": "<code>git</code> para controlo de versões, <code>curl</code> para pedidos HTTP, <code>ca-certificates</code> para validar certificados TLS e <code>tree</code> para ver estruturas de pastas."
+   },
+   {
+    "t": "Configurar o Git",
+    "c": "git config --global user.name \"O Teu Nome\"\ngit config --global user.email \"o-teu-email@exemplo.com\"\ngit config --global init.defaultBranch main\ngit config --global core.autocrlf input\ngit config --global --list",
+    "e": "O nome e o email ficam em cada commit. <code>core.autocrlf input</code> evita problemas de fins de linha entre Windows e Linux. O último comando confirma a configuração."
+   },
+   {
+    "t": "Criar uma chave SSH",
+    "v": "ssh",
+    "c": "ssh-keygen -t ed25519 -C \"o-teu-email@exemplo.com\"\n# aceita o caminho por omissão e define uma frase-passe\ncat ~/.ssh/id_ed25519.pub",
+    "e": "Crias um par de chaves: a privada (<code>id_ed25519</code>) nunca sai do teu computador; a pública (<code>.pub</code>) é a que mostras ao GitHub. A frase-passe protege a chave privada se alguém copiar o ficheiro. Ed25519 é o algoritmo recomendado atualmente."
+   },
+   {
+    "t": "Registar a chave no GitHub e testar",
+    "c": "# GitHub > Settings > SSH and GPG keys > New SSH key\n# cola o conteúdo do ficheiro .pub\nssh -T git@github.com",
+    "e": "Na primeira ligação, confirma a impressão digital do servidor comparando-a com a publicada na documentação do GitHub. Isto protege contra ataques man-in-the-middle. O resultado esperado é uma saudação com o teu nome de utilizador."
+   },
+   {
+    "t": "Criar o repositório de portefólio",
+    "c": "mkdir -p ~/devsecops-portfolio/{notas,labs}\ncd ~/devsecops-portfolio\necho \"# Portefólio DevSecOps\" > README.md\necho \"Aula 0.1: ambiente montado\" > notas/aula-0-1.md\nprintf \".env\\n*.pem\\n*.key\\n\" > .gitignore\ngit init\ngit add .\ngit commit -m \"Aula 0.1: estrutura inicial do portefólio\"\ntree -a -I .git",
+    "e": "O <code>.gitignore</code> diz ao Git para nunca seguir ficheiros que costumam conter segredos. É o teu primeiro controlo preventivo."
+   },
+   {
+    "t": "Publicar no GitHub",
+    "c": "# no GitHub cria um repositório PRIVADO e VAZIO chamado devsecops-portfolio\ngit remote add origin git@github.com:TEU_UTILIZADOR/devsecops-portfolio.git\ngit push -u origin main",
+    "e": "Cria o repositório vazio (sem README) para evitar conflitos no primeiro push. Fica privado: vais tornar público só o que quiseres mostrar em entrevistas."
+   },
+   {
+    "t": "Primeira verificação de segredos",
+    "c": "grep -rniE \"password|secret|api_key|token\" --exclude-dir=.git .\necho \"Código de saída: $?\"",
+    "e": "É uma versão manual e muito simples do que o Gitleaks faz na Aula 2.5. Código de saída 1 significa que não houve resultados. Repara que não pesquisas o <code>.git</code>; mais tarde vais ver porque o histórico também tem de ser analisado."
+   }
+  ],
+  "expected": "O comando <code>ssh -T git@github.com</code> responde com o teu utilizador, o repositório aparece no GitHub com README, .gitignore e a pasta notas, e a pesquisa de segredos não devolve resultados.",
+  "issues": [
+   [
+    "O WSL diz que a virtualização não está ativa",
+    "Ativa a virtualização (Intel VT-x ou AMD-V) na BIOS/UEFI e corre <code>wsl --install</code> de novo."
+   ],
+   [
+    "<code>Permission denied (publickey)</code>",
+    "A chave não está no GitHub ou não é a carregada. Confirma com <code>ssh -vT git@github.com</code> que ficheiro é usado."
+   ],
+   [
+    "O push é rejeitado",
+    "Criaste o repositório no GitHub com README. Corre <code>git pull --rebase origin main</code> e repete o push."
+   ],
+   [
+    "<code>git push</code> pede utilizador e password",
+    "O remote está em HTTPS. Muda para SSH com <code>git remote set-url origin git@github.com:TEU_UTILIZADOR/devsecops-portfolio.git</code>."
+   ]
+  ]
+ },
+ "ex": [
+  {
+   "id": "e1",
+   "lvl": "Básico",
+   "q": "Desenha (em texto ou papel) as oito fases do ciclo DevOps e escreve, para cinco delas, um controlo de segurança que lá colocarias e porquê.",
+   "sol": "Exemplo: Code: secret scanning em pre-commit (os segredos não chegam a sair do computador). Build: SCA, porque a maioria do código vem de dependências. Test: DAST contra a app num ambiente de teste. Deploy: verificar a assinatura da imagem, para garantir que é a que a pipeline construiu. Monitor: alertas de comportamento anómalo, porque há problemas que só se veem em runtime. O importante é a justificação: cada controlo responde a um risco daquela fase."
+  },
+  {
+   "id": "e2",
+   "lvl": "Intermédio",
+   "q": "Uma startup de 8 developers faz deploy manual a partir do portátil de um deles. Há ficheiros .env com credenciais da base de dados no repositório. Não há testes automáticos. Propõe os 5 primeiros controlos que implementavas, por ordem, e justifica a ordem.",
+   "sol": "Ordem razoável: 1) Rodar imediatamente as credenciais expostas e remover os .env (o risco já existe, está ativo). 2) .gitignore e secret scanning no pre-commit e na pipeline, para não voltar a acontecer. 3) Pipeline de CI com build e testes, para deixar de depender de um portátil. 4) Deploy só pela pipeline, com credenciais guardadas no gestor de segredos da plataforma e permissões mínimas. 5) Proteção do ramo principal com pull request obrigatório e revisão. A lógica: primeiro conter o risco ativo, depois prevenir a repetição, depois criar o caminho automatizado e só então endurecê-lo."
+  },
+  {
+   "id": "e3",
+   "lvl": "Avançado",
+   "q": "Analisa o caso Codecov (2021). Que fragilidades nas pipelines dos clientes tornaram o ataque eficaz? Propõe três controlos que teriam evitado ou limitado o impacto.",
+   "sol": "Fragilidades: as pipelines descarregavam e executavam um script remoto sem verificar a integridade (o padrão curl | bash); as pipelines tinham muitas credenciais de longa duração em variáveis de ambiente; a pipeline podia enviar dados para qualquer destino na internet. Controlos: 1) verificar checksum ou assinatura de tudo o que se descarrega, ou fixar versões; 2) expor a cada job só os segredos de que precisa, de preferência credenciais de curta duração via OIDC (Módulo 8); 3) restringir o tráfego de saída dos runners. Bónus: monitorizar o uso das credenciais para detetar acessos estranhos."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Qual era o principal problema que o DevOps procurou resolver?",
+   "o": [
+    "A falta de linguagens de programação modernas",
+    "A separação entre desenvolvimento e operações, com objetivos opostos e entregas raras e arriscadas",
+    "O custo das licenças de software",
+    "A ausência de testes unitários"
+   ],
+   "a": 1,
+   "x": "O DevOps nasce da tensão entre quem quer entregar mudanças e quem quer estabilidade. Junta as duas responsabilidades e usa automação para entregas pequenas e frequentes.",
+   "tag": "DevOps"
+  },
+  {
+   "q": "Em Continuous Delivery, quem decide o deploy em produção?",
+   "o": [
+    "A pipeline, sempre de forma automática",
+    "Uma pessoa, que aprova; o software está sempre pronto a lançar",
+    "A equipa de segurança, no fim do projeto",
+    "Ninguém, porque não há deploy"
+   ],
+   "a": 1,
+   "x": "Em Continuous Delivery o deploy em produção é um passo aprovado por uma pessoa. Em Continuous Deployment não há aprovação humana.",
+   "tag": "CI/CD"
+  },
+  {
+   "q": "O que significa shift left?",
+   "o": [
+    "Mover os servidores para a cloud",
+    "Fazer as verificações de segurança mais cedo no ciclo de desenvolvimento",
+    "Usar só ferramentas open source",
+    "Dar mais permissões aos developers"
+   ],
+   "a": 1,
+   "x": "Na linha do tempo do ciclo, a esquerda é o início. Verificar cedo reduz custo e esforço de correção.",
+   "tag": "Shift left"
+  },
+  {
+   "q": "Porque é que shift left não basta?",
+   "o": [
+    "Porque é demasiado caro",
+    "Porque há problemas que só aparecem em runtime, o que exige monitorização em produção",
+    "Porque os developers não sabem segurança",
+    "Porque as ferramentas SAST não funcionam"
+   ],
+   "a": 1,
+   "x": "Configurações do ambiente, abuso de credenciais ou ataques reais só se observam em produção. Daí o complemento de shift right.",
+   "tag": "Shift left"
+  },
+  {
+   "q": "Que controlo encaixa melhor na fase de pre-commit?",
+   "o": [
+    "Scan de vulnerabilidades da imagem Docker",
+    "Deteção de segredos antes de o commit ser criado",
+    "Testes dinâmicos contra a aplicação a correr",
+    "Verificação da assinatura no deploy"
+   ],
+   "a": 1,
+   "x": "No pre-commit o código ainda está no computador do developer. Detetar segredos aí impede que entrem no histórico do Git.",
+   "tag": "Controlos"
+  },
+  {
+   "q": "O que é um security gate?",
+   "o": [
+    "Uma firewall à frente da pipeline",
+    "Um ponto onde a pipeline pára se um controlo encontrar algo acima do limite definido",
+    "Um tipo de chave SSH",
+    "Uma reunião de aprovação semanal"
+   ],
+   "a": 1,
+   "x": "Um gate transforma um resultado de segurança numa decisão automática: passa ou falha.",
+   "tag": "Controlos"
+  },
+  {
+   "q": "No caso Codecov, o que tornou o ataque tão eficaz?",
+   "o": [
+    "Uma password fraca no site da empresa",
+    "Pipelines que executavam um script remoto sem verificar integridade e tinham credenciais acessíveis",
+    "Um erro no kernel Linux",
+    "Ataques de phishing aos clientes"
+   ],
+   "a": 1,
+   "x": "O script modificado corria dentro de milhares de pipelines e lia as variáveis de ambiente com credenciais.",
+   "tag": "Casos reais"
+  },
+  {
+   "q": "Interpreta: um colega apagou um ficheiro com uma chave de API e fez commit. O problema ficou resolvido?",
+   "o": [
+    "Sim, o ficheiro já não existe",
+    "Não: a chave continua no histórico do Git e tem de ser revogada e substituída",
+    "Sim, se o repositório for privado",
+    "Só se fizer git push --force"
+   ],
+   "a": 1,
+   "x": "O Git guarda todas as versões anteriores. Qualquer segredo que tenha sido committed deve ser considerado comprometido: revoga-o e cria um novo.",
+   "tag": "Segredos"
+  },
+  {
+   "q": "Na chave SSH ed25519 que criaste, qual ficheiro entregas ao GitHub?",
+   "o": [
+    "id_ed25519",
+    "id_ed25519.pub",
+    "known_hosts",
+    "config"
+   ],
+   "a": 1,
+   "x": "Entregas só a chave pública (.pub). A privada nunca sai do teu computador.",
+   "tag": "Laboratório"
+  },
+  {
+   "q": "Desafio prático: qual destes comandos lista a configuração global do Git?",
+   "o": [
+    "git status --global",
+    "git config --global --list",
+    "git log --config",
+    "git show config"
+   ],
+   "a": 1,
+   "x": "git config --global --list mostra as opções do ficheiro ~/.gitconfig.",
+   "tag": "Laboratório"
+  }
+ ],
+ "summary": "<h2>Principais conceitos</h2><ul><li>DevOps: uma equipa responsável do código à produção, com automação (CALMS).</li><li>CI, Continuous Delivery e Continuous Deployment diferem em quem decide ir para produção.</li><li>DevSecOps: controlos de segurança automáticos em cada fase e responsabilidade partilhada.</li><li>Shift left verifica cedo; shift right monitoriza em produção.</li><li>Security gate: decisão automática de passar ou falhar.</li></ul>\n<h2>Comandos importantes</h2><pre><code>wsl --install -d Ubuntu-24.04\nsudo apt update && sudo apt upgrade -y\ngit config --global --list\nssh-keygen -t ed25519 -C \"email\"\nssh -T git@github.com\ngit remote add origin git@github.com:TEU_UTILIZADOR/repo.git\ngit push -u origin main</code></pre>\n<h2>Ferramentas usadas</h2><p>Ubuntu (WSL2 ou VM), Git, OpenSSH, GitHub.</p>\n<h2>O que tens de dominar</h2><ul><li>Explicar o que é DevSecOps sem falar de ferramentas.</li><li>Dar um controlo para cada fase da pipeline.</li><li>Saber porque é que um segredo committed é um segredo comprometido.</li></ul>\n<h2>Preparação para a Aula 0.2</h2><p>Na próxima aula estudamos o sistema de ficheiros do Linux e a navegação no terminal. Lê antes o capítulo 2 (\"What is the Shell?\") e o capítulo 3 (\"Navigation\") de <a href=\"https://linuxcommand.org/tlcl.php\">The Linux Command Line</a>, e chega com o laboratório desta aula concluído.</p>"
+}
