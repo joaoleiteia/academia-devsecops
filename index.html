@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Academia DevSecOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plataforma de cursos online, clara e encorajadora, com rigor técnico.
+   IDEA: a página de um curso numa plataforma tipo Udemy/Coursera: catálogo, leitor de aula e progresso.
+   PICTURE: cartão "Continuar a aprender" com miniatura ilustrada do módulo, e o leitor de aula com índice lateral.
+   COLOUR and TYPE: fundo claro, faixa azul-marinho #0a2540, azul de ação #1b5fd6, verde de conclusão; Hanken Grotesk.
+   LAYOUT: barra superior, faixa de cabeçalho do curso, conteúdo até 1180px, leitor com índice à direita. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1420);--card:light-dark(#ffffff,#161e2e);--ink:light-dark(#1c1d1f,#eef1f6);--soft:light-dark(#5b6472,#a3adbd);--line:light-dark(#e2e5ea,#2a3448);--navy:#0a2540;--blue:light-dark(#1b5fd6,#5b9bff);--blue2:light-dark(#e9f0fd,#1a2a47);--ok:light-dark(#1e8a57,#4cc38a);--okbg:light-dark(#e7f5ed,#123426);--pink:light-dark(#c92a63,#ff7aa5);--pinkbg:light-dark(#fdedf3,#3a1626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+h2{font-size:23px;font-weight:700;margin-top:1.4em}
+h3{font-size:18px;font-weight:700;margin-top:1.2em}
+p,li{max-width:72ch}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{background:var(--blue2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#0f1729;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow-x:auto;line-height:1.5;position:relative}
+pre code{background:none;padding:0;color:inherit}
+pre:has(.copy){padding-top:46px}
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 max(3vw,14px);min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;flex:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--navy);display:grid;place-items:center}
+#nav{display:flex;gap:2px;overflow-x:auto;flex:1}
+#nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
+#nav a.on{color:var(--ink);background:var(--blue2)}#nav a:hover{color:var(--ink)}
+.sync{font-size:13px;color:var(--soft);flex:none}
+main{width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.band{background:var(--navy);color:#fff}
+.band .wrap{padding-block:clamp(28px,4vw,52px)}
+.band .muted{color:#b9c8dc}.band a{color:#8fd3ff}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.big{font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.05}
+.muted{color:var(--soft)}.small{font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.band .bar{background:#24406a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:700 15px "Hanken Grotesk",sans-serif;cursor:pointer;text-decoration:none}
+.btn.solid,.btn.pink{background:var(--blue);border-color:var(--blue);color:#fff}
+.band .btn{border-color:#fff;color:#fff}.band .btn.solid{background:#fff;color:var(--navy)}
+.btn .ico{color:currentColor}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,.unit:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--soft);white-space:nowrap;font-weight:600}
+.tag.ok{background:var(--okbg);border-color:transparent;color:var(--ok)}.tag.go{background:var(--blue2);border-color:transparent;color:var(--blue)}.tag.warn{background:var(--pinkbg);border-color:transparent;color:var(--pink);white-space:normal}
+.thumb{display:block;width:100%;height:auto;border-radius:10px;aspect-ratio:16/9}
+.cont{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:8px 22px;padding-left:0;list-style:none}
+.learn li{display:flex;gap:10px}.learn li::before{content:"✓";color:var(--ok);font-weight:700}
+.course{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.sticky{position:sticky;top:84px}
+.mod{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;overflow:hidden}
+.mod summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;background:var(--bg)}
+.mod summary::-webkit-details-marker{display:none}
+.mod summary .thumb{border-radius:6px}
+.les{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.les .n{font-size:13px;color:var(--soft);font-weight:600}
+.ico{width:22px;height:22px;flex:none;color:var(--soft)}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.unit{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 15px "Hanken Grotesk",sans-serif;text-align:left;cursor:pointer}
+.unit:hover{background:var(--bg)}.unit.on{background:var(--blue2);font-weight:700}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff}
+.dot.ok{background:var(--ok);border-color:var(--ok)}
+.uhead{display:flex;align-items:center;gap:10px;color:var(--soft);font-weight:600;margin-bottom:6px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px)}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.scroll{overflow-x:auto}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:linear-gradient(160deg,#103660,#0b2747);color:#fff;border-radius:14px;padding:clamp(18px,3vw,36px);min-height:460px}
+.slide h3{font-size:clamp(22px,2.6vw,30px);font-weight:500;margin:0 0 14px}
+.slide .k{color:#ff8fb0;font-size:13px;font-weight:700;margin-bottom:6px}
+.slide .muted{color:#b9c8dc}.slide .card{background:#0f3157;border-color:#24507f;color:#fff}.slide th,.slide td{border-color:#24507f}
+.slide code{background:#06192d}
+.slide svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.slide svg{width:100%;height:auto;max-height:300px;display:block;margin:10px 0}
+.vcard{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;background:var(--bg)}
+.vthumb svg{width:100%;height:auto;display:block}.vtitle{font-weight:700;color:var(--ink);text-decoration:none}.vtitle:hover{text-decoration:underline}
+@media(max-width:600px){.vcard{grid-template-columns:minmax(0,1fr)}.vthumb{max-width:220px}}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.step{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.step label.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--blue);flex:none}
+textarea,select,input[type=text]{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:16px "Hanken Grotesk",sans-serif}
+textarea{min-height:120px;resize:vertical}
+.q{margin:18px 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:15px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--pinkbg)}
+.note{border-left:4px solid var(--blue);padding:8px 14px;background:var(--blue2);border-radius:0 8px 8px 0;margin:14px 0}
+.warnbox{border-left:4px solid var(--pink);padding:8px 14px;background:var(--pinkbg);border-radius:0 8px 8px 0;margin:14px 0}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;font-size:13px;border-color:#5b6b85;color:#e6edf3}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:8px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){.course,.player{grid-template-columns:minmax(0,1fr)}.sticky{position:static}.sync{display:none}}
+@media(max-width:600px){.cont{grid-template-columns:minmax(0,1fr)}.mod summary{grid-template-columns:64px minmax(0,1fr)}.mod summary .tag{grid-column:2;justify-self:start}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.les{grid-template-columns:24px minmax(0,1fr)}.les .act{grid-column:2}.slide{min-height:380px}}
+.nico,.ls{display:none}
+@media(max-width:600px){
+ .top{min-height:56px;padding-top:env(safe-area-inset-top)}
+ #nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));overflow:visible}
+ #nav a{flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:0;font-size:11px;border-radius:10px}
+ #nav a.on{background:none;color:var(--blue)}
+ .nico{display:block;width:22px;height:22px}.lf{display:none}.ls{display:block}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+
+/* ===== Pipeline: o curso como uma pipeline em execução =====
+   cores: névoa, grafite, cobalto (estrutura), âmbar (em curso), verde (passou), vermelho (bloqueado)
+   letra: Archivo, condensada nos títulos, normal no texto; JetBrains Mono só em código */
+:root{--bg:light-dark(#eef1f6,#12151c);--card:light-dark(#ffffff,#1a1e27);--ink:light-dark(#23262e,#e6e8ee);--soft:light-dark(#5b6170,#9aa1b2);--line:light-dark(#d5dae3,#2c3240);--blue:light-dark(#2448c8,#8aa2ff);--blue2:light-dark(#e4e9f8,#1f2742);--navy:light-dark(#1b2a5e,#c9d3ff);--ok:light-dark(#1f8f5f,#5fd39a);--okbg:light-dark(#e2f3ea,#163528);--amber:#e8a317;--pink:light-dark(#c7343a,#ff8a8f);--pinkbg:light-dark(#fbe7e8,#3b1b1e)}
+body{font:17px/1.6 "Archivo",system-ui,sans-serif;font-stretch:100%}
+h1,h2,h3,.display,.pctbig,.stats dd,.node{font-family:"Archivo",system-ui,sans-serif;font-stretch:78%}
+h1{font-weight:800;letter-spacing:-.015em}
+h2{font-weight:750;font-size:26px}
+h3{font-weight:700;font-size:19px}
+.top{background:var(--card)}
+.logo{font-stretch:78%;font-weight:800;font-size:20px}
+.logo i{background:var(--blue);border-radius:8px}
+#nav a{font-weight:600}
+#nav a.on{background:var(--blue2);color:var(--blue)}
+.hero{background:var(--card);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(28px,4vw,48px)}
+.when{color:var(--soft);margin:0 0 8px;font-weight:500}
+.display{font-size:clamp(34px,5.6vw,68px);line-height:1;font-weight:800;max-width:18ch;margin:0 0 16px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--soft);max-width:60ch;margin:0 0 22px}
+.btn{border-radius:6px;border-color:var(--line);font-weight:650;color:var(--ink)}
+.btn.solid,.btn.pink{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn .ico{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.panel h2{margin-top:0;font-size:21px}
+.card{border-radius:10px}
+.track{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+.stg{position:relative}
+.stg a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--ink);text-decoration:none;padding:0 3px}
+.stg::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:var(--line)}
+.stg:first-child::before{display:none}
+.stg.ok::before,.stg.run::before{background:var(--ok)}
+.stg.run::before{background:linear-gradient(90deg,var(--ok),var(--amber))}
+.stg.wait::before{background:var(--line)}
+.node{position:relative;z-index:1;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--line);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;color:var(--soft)}
+.ok>a>.node,.ok>details>summary>.node{background:var(--ok);border-color:var(--ok);color:#fff}
+.run>a>.node,.run>details>summary>.node{border-color:var(--amber);color:var(--ink);animation:ring 1.6s ease-out 2}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.node.big{width:64px;height:64px;font-size:28px}
+.sl{font-size:13px;line-height:1.25;font-stretch:87%;font-weight:600}
+.sc{font-size:12.5px;color:var(--soft)}
+.stg a:hover .sl{color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.stats div{padding:16px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats dt{color:var(--soft);font-size:15px}
+.stats dd{margin:4px 0 0;font-size:38px;font-weight:800;line-height:1}
+.stats dd small,.pctbig small{font-size:16px;font-weight:500;color:var(--soft);font-stretch:100%}
+.pctbig{font-size:52px;font-weight:800;line-height:1}
+.job{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.job:hover b,.job:hover>span:nth-child(2){color:var(--blue)}
+.job b{font-variant-numeric:tabular-nums;font-weight:700;margin-right:4px}
+.job .d{font-size:14px;color:var(--soft);white-space:nowrap}
+.job .d2{display:block;font-size:13.5px;color:var(--soft)}
+.job.off{color:var(--soft)}
+.g{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);transform:translateY(2px);position:relative;flex:none}
+.g.ok{background:var(--ok);border-color:var(--ok)}
+.g.ok::after{content:"";position:absolute;left:3.5px;top:0.5px;width:3px;height:6px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.g.run{border-color:var(--amber);background:conic-gradient(var(--amber) 0 50%,transparent 0)}
+.g.avail{border-color:var(--blue)}
+.g.prep{border-style:dashed}
+.g.sq{border-radius:3px}
+.vtrack{list-style:none;padding:0;margin:18px 0 0}
+.vstg{position:relative;padding-bottom:6px}
+.vstg:not(:last-child)::after{content:"";position:absolute;left:17px;top:46px;bottom:-6px;width:3px;background:var(--line)}
+.vstg.ok:not(:last-child)::after{background:var(--ok)}
+.vstg summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;padding:6px 0;min-height:48px}
+.vstg summary::-webkit-details-marker{display:none}
+.vstg summary strong{font-size:18px;font-stretch:87%}
+.vstg summary .sub{display:block;font-size:14.5px;color:var(--soft)}
+.vstg summary:hover strong{color:var(--blue)}
+.jobs{margin:4px 0 12px 50px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.jobs .job:first-child{border-top:0}
+.learn li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;transform:translateY(9px)}
+.lcard{border-radius:10px}
+.uhead{color:var(--soft);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.uhead .ico{display:none}
+.unit{border-radius:6px;grid-template-columns:18px minmax(0,1fr) auto}
+.unit.on{background:var(--blue2);color:var(--ink)}
+.les>.ico{display:none}
+.tag,.tag.ok,.tag.go,.tag.warn{border-radius:6px}
+.tag.warn{display:block;padding:8px 10px;line-height:1.4}
+.slide{border-radius:10px}
+.note{border-left-color:var(--blue);background:var(--blue2)}
+pre{border-radius:8px}
+.toast{border-radius:8px}
+@media(max-width:700px){.track{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;padding-bottom:10px;margin-top:32px}.stats div{border-right:0;border-bottom:1px solid var(--line)}.jobs{margin-left:0}.vstg:not(:last-child)::after{display:none}.job{grid-template-columns:18px minmax(0,1fr)}.job .d{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.run .node{animation:none}}
+
+/* refinamento: a pipeline é o único elemento forte; o resto calmo */
+#nav a.on{background:none;color:var(--blue);box-shadow:inset 0 -3px 0 var(--blue);border-radius:0}
+.track{margin-top:48px}
+.stage-detail{margin-top:26px;padding:14px 18px;border-left:4px solid var(--amber);background:var(--bg);border-radius:0 8px 8px 0}
+.stage-detail p{margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.step-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:650;font-variant-numeric:tabular-nums}
+.step-chip.cur{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.step-chip:hover{border-color:var(--blue)}
+.step-chip .g{transform:none}
+.summary{margin:22px 0 0;color:var(--soft)}
+.home-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}
+.home-cols h2{margin-top:8px}
+.sched,.projlist{list-style:none;margin:0;padding:0}
+.sched a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:center;height:70px;border-radius:8px;background:var(--card);border:1px solid var(--line);line-height:1.05}
+.sched li:first-child .day{border-color:var(--blue);background:var(--blue);color:#fff}
+.sched li:first-child .wd,.sched li:first-child .mo{color:#dfe6ff}
+.wd,.mo{font-size:12.5px;color:var(--soft)}
+.dn{font-family:"Archivo",sans-serif;font-stretch:78%;font-size:28px;font-weight:800}
+.st b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.sched a:hover .st,.projlist a:hover b{color:var(--blue)}
+.projlist a{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.projlist b{font-weight:650}
+.d2{display:block;font-size:14px;color:var(--soft);font-weight:400}
+@media(max-width:800px){.home-cols{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:600px){#nav a.on{box-shadow:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#painel"><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="#8fd3ff"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#0a2540" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i>Academia DevSecOps</a>
+  <nav id="nav" aria-label="Navegação principal">
+    <a href="#painel" data-v="painel"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span class="lf">A minha aprendizagem</span><span class="ls">Início</span></a>
+    <a href="#formacao" data-v="formacao"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/></svg><span class="lf">Curso</span><span class="ls">Curso</span></a>
+    <a href="#laboratorios" data-v="laboratorios"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg><span class="lf">Laboratórios</span><span class="ls">Labs</span></a>
+    <a href="#testes" data-v="testes"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg><span class="lf">Testes</span><span class="ls">Testes</span></a>
+    <a href="#projetos" data-v="projetos"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12a1 1 0 01-1 1H4a1 1 0 01-1-1zM8 7V5a1 1 0 011-1h6a1 1 0 011 1v2"/></svg><span class="lf">Projetos</span><span class="ls">Projetos</span></a>
+    <a href="#biblioteca" data-v="biblioteca"><svg class="nico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.8-1 3.7 15.5-3.8 1z"/></svg><span class="lf">Biblioteca</span><span class="ls">Biblioteca</span></a>
+  </nav>
+  <span class="sync" id="sync">A ligar…</span>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* ================= CURRÍCULO (dados) =================
+   Para acrescentar uma aula: adicionar o título em MODULES e o conteúdo em LESSONS[id]. */
+const MODULES=[
+ {id:0,t:"Fundamentos técnicos",d:"Linux, redes, criptografia aplicada e Git: a base que o diagnóstico mostrou ser necessária.",ls:["DevSecOps: visão geral e preparação do laboratório","Linux: sistema de ficheiros e navegação","Linux: utilizadores, grupos e permissões","Linux: processos, serviços e logs","Bash scripting para automação","Redes: TCP/IP, endereçamento e portas","Redes: DNS, HTTP e HTTPS","Criptografia aplicada: hashing, chaves, TLS e certificados","Git em profundidade: modelo interno, branches e merges","Revisão e teste de consolidação do Módulo 0"]},
+ {id:1,t:"Fundamentos de DevSecOps",d:"Cultura, ciclo de vida seguro e modelação de ameaças.",ls:["DevOps: cultura, ciclo de vida e CI/CD","DevSecOps e Shift Left","Secure Software Development Lifecycle","Princípios de segurança: menor privilégio, defesa em profundidade, zero trust","Threat Modeling com STRIDE","OWASP: projetos de referência e boas práticas"]},
+ {id:2,t:"Git e segurança do código",d:"Repositórios, revisão de código, assinatura e segredos.",ls:["GitHub e GitLab: pull requests, merge requests e code review","Branching strategies e branch protection rules","Commit signing com SSH e GPG","Gestão de secrets e proteção de credenciais","Secret scanning e pre-commit hooks com Gitleaks","Segurança de repositórios: permissões, CODEOWNERS e auditoria"]},
+ {id:3,t:"CI/CD e automação",d:"Pipelines em GitHub Actions, GitLab CI e Jenkins, e o seu hardening.",ls:["Arquitetura de CI/CD e YAML","GitHub Actions: workflows, jobs e steps","GitLab CI/CD: stages, jobs e runners","Jenkins: pipelines declarativas","Runners, executors e isolamento de pipelines","Permissões, tokens e proteção de variáveis","Artefactos e caches seguros","Pipeline hardening"],p:1},
+ {id:4,t:"Application Security",d:"OWASP Top 10, SAST, DAST, SCA e security gates.",ls:["OWASP Top 10: parte 1","OWASP Top 10: parte 2","SAST com Semgrep","SonarQube e code quality","SCA e dependency scanning","DAST com OWASP ZAP","IAST e comparação de técnicas de teste","CVE, CVSS e gestão de vulnerabilidades","Security gates na pipeline","Revisão e teste de consolidação do Módulo 4"],p:2},
+ {id:5,t:"Container security",d:"Docker seguro, scanning, SBOM e runtime.",ls:["Fundamentos de Docker","Dockerfiles seguros e multi-stage builds","Scanning de imagens com Trivy","SBOM de imagens","Registries e gestão de imagens","Assinatura de imagens: introdução","Segurança em runtime: capabilities e seccomp","Container hardening e revisão"],p:3},
+ {id:6,t:"Infrastructure security",d:"Cloud, Terraform, Kubernetes e policy as code.",ls:["Fundamentos de cloud e IAM","Infrastructure as Code com Terraform","IaC scanning com Checkov","Terrascan e outras ferramentas de IaC scanning","Fundamentos de Kubernetes","Kubernetes RBAC","Network Policies","Secrets management","Policy as Code","Admission controllers e revisão"]},
+ {id:7,t:"Software supply chain security",d:"SLSA, SBOM, proveniência e Sigstore.",ls:["Ataques à cadeia de fornecimento: dependency confusion e typosquatting","SLSA Framework","SBOM: SPDX e CycloneDX","Provenance e attestations","Sigstore e Cosign","Verificação de integridade no deployment"],p:4},
+ {id:8,t:"Segurança avançada de pipelines",d:"Atacar e defender a própria pipeline.",ls:["Pipeline threat modeling e superfície de ataque de CI/CD","Pipeline injection e poisoned pipeline execution","Comprometimento de runners","Token abuse e privilege escalation","Autenticação OIDC","Secure build environments","Security monitoring de pipelines","Incident response em CI/CD"]},
+ {id:9,t:"Governance, compliance e auditoria",d:"NIST SSDF, OWASP SAMM, ISO 27001 e métricas.",ls:["Security policies, NIST SSDF e OWASP SAMM","ISO 27001 e compliance em CI/CD","Evidências de auditoria e security metrics","Risk management e reporting"]},
+ {id:10,t:"Projeto final",d:"Solução empresarial de DevSecOps, do commit ao deployment.",ls:["Requisitos e arquitetura do projeto final","Implementação: repositório e pipeline base","Implementação: controlos AppSec e containers","Implementação: infraestrutura e supply chain","Monitorização, evidências e documentação","Apresentação e avaliação final"],p:5}
+];
+const PROJECTS=[
+ {id:1,t:"Construção de uma pipeline CI/CD",after:3,d:"Pipeline funcional em GitHub Actions para uma aplicação simples: build, testes, artefacto e deploy num ambiente de teste.",req:["Workflow com pelo menos 3 jobs dependentes","Permissões mínimas do token declaradas","Actions fixadas por SHA","README com diagrama da pipeline"]},
+ {id:2,t:"Implementação de DevSecOps",after:4,d:"Acrescentar SAST, SCA, secret scanning e DAST à pipeline do Projeto 1, com security gates.",req:["Semgrep, scanning de dependências, Gitleaks e OWASP ZAP integrados","Gate que falha o build em achados críticos","Relatório de vulnerabilidades encontradas e corrigidas"]},
+ {id:3,t:"Container security",after:5,d:"Construir imagens Docker endurecidas, analisá-las, gerar SBOM e aplicar controlos.",req:["Imagem multi-stage, sem root","Scan Trivy na pipeline com gate","SBOM gerado e guardado como artefacto"]},
+ {id:4,t:"Supply chain security",after:7,d:"Assinatura de artefactos, verificação de integridade e proveniência.",req:["Imagem assinada com Cosign","Attestation de proveniência","Verificação da assinatura antes do deploy"]},
+ {id:5,t:"Enterprise DevSecOps pipeline",after:10,d:"Pipeline completa com controlos desde o código até ao deployment, monitorização e evidências de auditoria.",req:["Integra todos os controlos dos projetos 1 a 4","IaC com scanning e policy as code","Autenticação OIDC sem segredos de longa duração","Dossier de evidências e métricas"]}
+];
+const START=new Date(2026,11,1); /* terça-feira, 1 de dezembro de 2026 */
+
+/* ================= CONTEÚDO DA AULA 0.1 ================= */
+const svgPipe=`<svg viewBox="0 0 860 210" role="img" aria-label="Ciclo DevOps em oito fases">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs>
+${["Plan","Code","Build","Test","Release","Deploy","Operate","Monitor"].map((s,i)=>`<g><rect x="${8+i*106}" y="40" width="92" height="56" rx="10" fill="${i<4?'#143c69':'#1b2f55'}" stroke="${i<4?'#8fd3ff':'#ff5c8a'}"/><text x="${54+i*106}" y="74" text-anchor="middle" fill="#fff" font-size="16" font-family="Hanken Grotesk">${s}</text>${i<7?`<line x1="${100+i*106}" y1="68" x2="${112+i*106}" y2="68" stroke="#8fd3ff" stroke-width="2" marker-end="url(#ar)"/>`:''}</g>`).join('')}
+<path d="M800 100 C800 170 60 170 60 104" fill="none" stroke="#8fd3ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<text x="230" y="24" text-anchor="middle" fill="#8fd3ff" font-size="14" font-family="Hanken Grotesk">Dev</text>
+<text x="650" y="24" text-anchor="middle" fill="#ff5c8a" font-size="14" font-family="Hanken Grotesk">Ops</text>
+<text x="430" y="195" text-anchor="middle" fill="#b9cde3" font-size="14" font-family="Hanken Grotesk">feedback contínuo volta ao planeamento</text></svg>`;
+const svgSilos=`<svg viewBox="0 0 860 220" role="img" aria-label="Silos versus equipa DevOps">
+<rect x="10" y="30" width="170" height="80" rx="10" fill="#143c69" stroke="#8fd3ff"/><text x="95" y="76" text-anchor="middle" fill="#fff" font-size="17">Desenvolvimento</text>
+<rect x="210" y="16" width="14" height="110" fill="#ff5c8a"/><text x="217" y="148" text-anchor="middle" fill="#ff5c8a" font-size="13">muro</text>
+<rect x="254" y="30" width="170" height="80" rx="10" fill="#1b2f55" stroke="#ff5c8a"/><text x="339" y="76" text-anchor="middle" fill="#fff" font-size="17">Operações</text>
+<text x="217" y="186" text-anchor="middle" fill="#b9cde3" font-size="14">"funciona na minha máquina"</text>
+<rect x="500" y="30" width="350" height="80" rx="10" fill="#143c69" stroke="#7be0b0"/><text x="675" y="66" text-anchor="middle" fill="#fff" font-size="17">Uma equipa, responsabilidade partilhada</text><text x="675" y="92" text-anchor="middle" fill="#b9cde3" font-size="14">automação, métricas, feedback</text>
+<text x="675" y="150" text-anchor="middle" fill="#7be0b0" font-size="15">DevSecOps: a segurança entra nesta caixa</text></svg>`;
+const svgShift=`<svg viewBox="0 0 860 240" role="img" aria-label="Shift left: quanto mais tarde se encontra um problema, mais caro é corrigi-lo">
+<line x1="60" y1="190" x2="830" y2="190" stroke="#b9cde3"/><line x1="60" y1="190" x2="60" y2="20" stroke="#b9cde3"/>
+${["Design","Código","Build","Teste","Produção"].map((s,i)=>`<text x="${120+i*170}" y="214" text-anchor="middle" fill="#fff" font-size="15">${s}</text>`).join('')}
+<path d="M90 180 C300 175 520 150 790 40" fill="none" stroke="#ff5c8a" stroke-width="4"/>
+<text x="70" y="14" fill="#b9cde3" font-size="13">esforço e custo de correção</text>
+<path d="M600 112 L300 112" stroke="#8fd3ff" stroke-width="3" marker-end="url(#ar2)"/><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs>
+<text x="450" y="100" text-anchor="middle" fill="#8fd3ff" font-size="16">shift left: verificar mais cedo</text></svg>`;
+const ctrl=[["Pre-commit","Deteção de, segredos"],["Pull request","Code review, SAST"],["Build","SCA, SBOM"],["Package","Scan da, imagem"],["Infra","IaC scanning"],["Deploy","Assinatura, policy"],["Runtime","Monitorização"]];
+const svgCtrl=`<svg viewBox="0 0 860 210" role="img" aria-label="Controlos de segurança em cada fase da pipeline">
+${ctrl.map((c,i)=>`<g><rect x="${6+i*122}" y="30" width="110" height="50" rx="9" fill="#143c69" stroke="#8fd3ff"/><text x="${61+i*122}" y="61" text-anchor="middle" fill="#fff" font-size="15">${c[0]}</text><line x1="${61+i*122}" y1="80" x2="${61+i*122}" y2="110" stroke="#ff5c8a" stroke-width="2"/><rect x="${6+i*122}" y="110" width="110" height="58" rx="9" fill="#2b1530" stroke="#ff5c8a"/><text x="${61+i*122}" y="135" text-anchor="middle" fill="#fff" font-size="12.5">${c[1].split(', ')[0]}</text><text x="${61+i*122}" y="155" text-anchor="middle" fill="#fff" font-size="12.5">${c[1].split(', ')[1]||''}</text></g>`).join('')}
+<text x="430" y="200" text-anchor="middle" fill="#b9cde3" font-size="14">cada stage tem um controlo automático; os graves bloqueiam o avanço (security gate)</text></svg>`;
+const svgLab=`<svg viewBox="0 0 860 200" role="img" aria-label="Ambiente de laboratório">
+<rect x="10" y="20" width="400" height="160" rx="12" fill="none" stroke="#b9cde3" stroke-dasharray="6 5"/><text x="26" y="44" fill="#b9cde3" font-size="14">O teu computador (Windows, macOS ou Linux)</text>
+<rect x="40" y="64" width="160" height="90" rx="10" fill="#143c69" stroke="#8fd3ff"/><text x="120" y="100" text-anchor="middle" fill="#fff" font-size="16">Ubuntu</text><text x="120" y="124" text-anchor="middle" fill="#b9cde3" font-size="13">WSL2, VM ou nativo</text>
+<rect x="230" y="64" width="150" height="90" rx="10" fill="#143c69" stroke="#8fd3ff"/><text x="305" y="100" text-anchor="middle" fill="#fff" font-size="16">Git + SSH</text><text x="305" y="124" text-anchor="middle" fill="#b9cde3" font-size="13">chave ed25519</text>
+<line x1="200" y1="109" x2="230" y2="109" stroke="#8fd3ff" stroke-width="2"/>
+<line x1="380" y1="109" x2="560" y2="109" stroke="#ff5c8a" stroke-width="2" stroke-dasharray="6 4"/><text x="470" y="98" text-anchor="middle" fill="#ff5c8a" font-size="13">SSH cifrado</text>
+<rect x="560" y="64" width="280" height="90" rx="10" fill="#1b2f55" stroke="#ff5c8a"/><text x="700" y="100" text-anchor="middle" fill="#fff" font-size="16">GitHub</text><text x="700" y="124" text-anchor="middle" fill="#b9cde3" font-size="13">repositório devsecops-portfolio</text></svg>`;
+
+const L01={
+ intro:`<h2>Apresentação do tema</h2><p>Esta aula abre a formação com duas coisas: perceber o que é DevSecOps e porque existe, e montar o ambiente Linux onde vais fazer todos os laboratórios até ao fim do percurso.</p>
+<h3>Objetivos de aprendizagem</h3><ul><li>Explicar o problema que o DevOps resolveu e o que o DevSecOps acrescenta.</li><li>Distinguir Continuous Integration, Continuous Delivery e Continuous Deployment.</li><li>Descrever o conceito de shift left e os seus limites.</li><li>Associar um controlo de segurança a cada fase de uma pipeline.</li><li>Ter um ambiente Ubuntu funcional, com Git configurado, chave SSH e um repositório de portefólio publicado.</li></ul>
+<h3>Contexto profissional</h3><p>Numa empresa, um engenheiro DevSecOps raramente escreve a funcionalidade de negócio. O trabalho dele é garantir que <em>todas</em> as alterações de <em>todas</em> as equipas passam por verificações automáticas antes de chegar a produção, sem travar as entregas. Isso exige perceber ao mesmo tempo desenvolvimento, operações e segurança.</p>
+<h3>Porque importa</h3><p>Hoje as empresas fazem deploy várias vezes por dia. Uma revisão manual de segurança no fim do projeto deixou de ser possível. Ou a segurança é automatizada e integrada no fluxo, ou fica para trás. É esse o espaço profissional que vais ocupar.</p>`,
+ theory:`<div class="note">Esta parte tem 4 vídeos curtos ao longo do texto. Lê cada secção e vê o vídeo indicado logo a seguir. Os vídeos abrem no YouTube.</div><h2>1. Do muro entre equipas ao DevOps</h2><p>Durante muito tempo, desenvolvimento e operações eram departamentos separados com objetivos opostos. Os developers eram avaliados por entregar funcionalidades; as operações, por manter os sistemas estáveis. Cada entrega era um "atirar por cima do muro", com deploys raros, grandes e arriscados.</p><p>O movimento DevOps ganhou nome por volta de 2009, com as primeiras conferências DevOpsDays organizadas por Patrick Debois. A ideia central: uma só equipa responsável pelo software desde o código até à produção, apoiada em automação. Um modelo útil para o resumir é <strong>CALMS</strong>: Culture, Automation, Lean, Measurement, Sharing.</p>
+[[video:devops]]<h2>2. O ciclo DevOps</h2><p>O ciclo tem oito fases: Plan, Code, Build, Test, Release, Deploy, Operate e Monitor. A monitorização alimenta o planeamento seguinte, e o ciclo repete-se continuamente, em entregas pequenas.</p>
+<h2>3. CI, CD e Continuous Deployment</h2><div class="scroll"><table class="stack"><thead><tr><th>Prática</th><th>O que automatiza</th><th>Quem decide ir para produção</th></tr></thead><tbody>
+<tr><td>Continuous Integration</td><td>Cada commit é integrado no ramo principal, compilado e testado automaticamente.</td><td>Ninguém: ainda não há deploy.</td></tr>
+<tr><td>Continuous Delivery</td><td>O software fica sempre num estado pronto a lançar; o deploy em staging é automático.</td><td>Uma pessoa aprova o deploy em produção.</td></tr>
+<tr><td>Continuous Deployment</td><td>Tudo o que passa nos testes vai automaticamente para produção.</td><td>A pipeline, sem intervenção humana.</td></tr></tbody></table></div>
+<p>Uma <strong>pipeline</strong> é a sequência automatizada de stages que uma alteração percorre. Ferramentas como GitHub Actions, GitLab CI/CD e Jenkins executam-na.</p>
+[[video:cicd]]<h2>4. O que o DevSecOps acrescenta</h2><p>O DevOps acelerou as entregas, mas a segurança continuou muitas vezes a ser uma fase final, feita por outra equipa. Com deploys diários, essa fase tornou-se um gargalo ou foi simplesmente saltada. O DevSecOps integra a segurança no próprio fluxo: controlos automáticos em cada fase e responsabilidade partilhada por todos.</p>
+<p><strong>Shift left</strong> significa mover as verificações para o início do ciclo (para a esquerda na linha do tempo). Um problema encontrado no editor custa minutos; o mesmo problema em produção pode custar um incidente. Mas shift left não substitui a monitorização em produção: alguns problemas só aparecem em runtime, por isso também se fala em <em>shift right</em>.</p>
+<div class="note">O DevSecOps não é uma ferramenta nem uma equipa. É uma forma de trabalhar em que a segurança é um requisito como os testes: automatizada, visível e com dono.</div>
+[[video:devsecops]][[video:devsecops2]]<h2>5. Controlos por fase</h2><div class="scroll"><table class="stack"><thead><tr><th>Fase</th><th>Controlo</th><th>Exemplo de ferramenta</th><th>Módulo</th></tr></thead><tbody>
+<tr><td>Pre-commit</td><td>Impedir segredos no código</td><td>Gitleaks</td><td>2</td></tr>
+<tr><td>Pull request</td><td>Code review, análise estática (SAST)</td><td>Semgrep, SonarQube</td><td>2, 4</td></tr>
+<tr><td>Build</td><td>Vulnerabilidades em dependências (SCA), SBOM</td><td>Trivy, Dependabot</td><td>4, 7</td></tr>
+<tr><td>Package</td><td>Vulnerabilidades na imagem de container</td><td>Trivy</td><td>5</td></tr>
+<tr><td>Infraestrutura</td><td>Más configurações em IaC</td><td>Checkov</td><td>6</td></tr>
+<tr><td>Deploy</td><td>Assinatura e verificação, políticas</td><td>Cosign, Kyverno</td><td>6, 7</td></tr>
+<tr><td>Runtime</td><td>Deteção de comportamento anómalo</td><td>Falco, logs</td><td>5, 8</td></tr></tbody></table></div>
+<p>Um <strong>security gate</strong> é um ponto onde a pipeline pára se um controlo encontrar algo acima de um limite definido (por exemplo, uma vulnerabilidade crítica).</p>
+<h2>6. Casos reais</h2><ul><li><strong>Codecov (2021):</strong> atacantes alteraram o script de upload que milhares de pipelines descarregavam e executavam. O script modificado enviava para fora as variáveis de ambiente das pipelines, incluindo credenciais. Lição: a própria pipeline é um alvo, e executar scripts descarregados sem verificar integridade é perigoso.</li><li><strong>SolarWinds (2020):</strong> o sistema de build foi comprometido e código malicioso foi inserido em atualizações assinadas e distribuídas a clientes. Lição: proteger o ambiente de build e a cadeia de fornecimento (Módulos 7 e 8).</li><li><strong>Uber (2016):</strong> credenciais de cloud guardadas num repositório de código permitiram o acesso a dados de milhões de utilizadores. Lição: segredos nunca vão para o repositório (Módulo 2).</li></ul>
+<h2>7. Erros comuns</h2><ul><li>Achar que DevSecOps é comprar ferramentas. Sem processo e dono, os alertas são ignorados.</li><li>Bloquear a pipeline por qualquer alerta. Gera fadiga e as equipas contornam os controlos. Os gates devem começar por achados graves.</li><li>Correr scans sem ninguém responsável por tratar os resultados.</li><li>Dar à pipeline permissões totais "para funcionar". A pipeline é um dos sistemas mais privilegiados de uma empresa.</li></ul>
+<h2>8. Porque começamos pelo Linux</h2><p>Os runners de CI, os containers e a maioria dos servidores cloud correm Linux. Tudo o que vais configurar nesta formação acontece num terminal Linux. Por isso o laboratório de hoje monta esse ambiente, e as próximas aulas aprofundam-no.</p>
+<h3>Documentação oficial</h3><ul><li><a href="https://owasp.org/www-project-devsecops-guideline/">OWASP DevSecOps Guideline</a></li><li><a href="https://csrc.nist.gov/projects/ssdf">NIST Secure Software Development Framework (SSDF)</a></li><li><a href="https://learn.microsoft.com/windows/wsl/install">Microsoft: instalar o WSL</a></li><li><a href="https://git-scm.com/book">Pro Git</a></li><li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">GitHub: ligar com SSH</a></li></ul>`,
+ slides:[
+  {k:"Aula 0.1",t:"DevSecOps: visão geral e preparação do laboratório",b:`<p class="muted">Módulo 0, Fundamentos técnicos.</p><div class="two"><div><p><strong>Hoje vais:</strong></p><ul><li>perceber o problema que o DevOps resolveu</li><li>ver onde a segurança entra na pipeline</li><li>montar o teu laboratório Linux</li></ul></div><div><p><strong>No fim tens:</strong></p><ul><li>Ubuntu a funcionar</li><li>Git e SSH configurados</li><li>repositório de portefólio no GitHub</li></ul></div></div>`},
+  {k:"Contexto",t:"O muro entre Dev e Ops",b:svgSilos+`<p>Objetivos opostos (velocidade contra estabilidade) davam deploys raros e arriscados. O DevOps junta as duas responsabilidades numa equipa, apoiada em automação.</p>`},
+  {k:"Modelo",t:"CALMS: os cinco pilares do DevOps",b:`<div class="scroll"><table><tbody><tr><th>Culture</th><td>responsabilidade partilhada, sem culpabilizar</td></tr><tr><th>Automation</th><td>build, testes e deploy automáticos</td></tr><tr><th>Lean</th><td>entregas pequenas e frequentes</td></tr><tr><th>Measurement</th><td>métricas: frequência de deploy, tempo de recuperação</td></tr><tr><th>Sharing</th><td>conhecimento e ferramentas partilhados</td></tr></tbody></table></div>`},
+  {k:"Ciclo",t:"As oito fases do ciclo DevOps",b:svgPipe+`<p>Cada fase é uma oportunidade para um controlo de segurança. Isso é o que vamos explorar nos módulos seguintes.</p>`},
+  {k:"Definições",t:"CI, Continuous Delivery e Continuous Deployment",b:`<div class="two"><div class="card"><strong>CI</strong><p class="small">Cada commit é integrado, compilado e testado automaticamente.</p></div><div class="card"><strong>Continuous Delivery</strong><p class="small">Sempre pronto a lançar. Uma pessoa aprova a produção.</p></div><div class="card"><strong>Continuous Deployment</strong><p class="small">Passou nos testes, vai para produção, sem intervenção humana.</p></div></div><p class="muted small">Quanto mais automático o deploy, mais os controlos automáticos de segurança têm de ser fiáveis.</p>`},
+  {k:"Conceito",t:"DevSecOps: segurança como parte do fluxo",b:`<div class="two"><div><p><strong>Antes</strong></p><ul><li>revisão de segurança no fim</li><li>equipa separada</li><li>gargalo ou fase saltada</li></ul></div><div><p><strong>DevSecOps</strong></p><ul><li>controlos automáticos em cada fase</li><li>todos são responsáveis</li><li>feedback em minutos, no pull request</li></ul></div></div>`},
+  {k:"Conceito",t:"Shift left (e shift right)",b:svgShift+`<p>Verificar cedo é mais barato. Mas alguns problemas só aparecem em produção, por isso a monitorização em runtime continua essencial.</p>`},
+  {k:"Arquitetura",t:"Um controlo em cada stage",b:svgCtrl},
+  {k:"Casos reais",t:"Quando a pipeline é o alvo",b:`<div class="two"><div class="card"><strong>Codecov, 2021</strong><p class="small">Script de upload alterado enviava as variáveis de ambiente das pipelines, incluindo credenciais.</p></div><div class="card"><strong>SolarWinds, 2020</strong><p class="small">Sistema de build comprometido inseriu código malicioso em atualizações assinadas.</p></div><div class="card"><strong>Uber, 2016</strong><p class="small">Credenciais de cloud num repositório deram acesso a dados de utilizadores.</p></div></div>`},
+  {k:"Atenção",t:"Erros comuns",b:`<ul><li>DevSecOps não é comprar ferramentas: sem dono, os alertas morrem.</li><li>Bloquear por tudo gera fadiga e contorno dos controlos.</li><li>A pipeline com permissões totais é um alvo de alto valor.</li><li>Segredos no repositório ficam no histórico do Git, mesmo depois de apagados do ficheiro.</li></ul>`},
+  {k:"Laboratório",t:"O teu ambiente de trabalho",b:svgLab+`<pre><code>wsl --install -d Ubuntu-24.04   # Windows, PowerShell como administrador
+sudo apt update && sudo apt upgrade -y
+ssh-keygen -t ed25519 -C "o-teu-email"</code></pre>`},
+  {k:"Resumo",t:"O que tens de dominar depois desta aula",b:`<ul><li>Explicar DevOps e DevSecOps a um colega em dois minutos.</li><li>Distinguir CI, Continuous Delivery e Continuous Deployment.</li><li>Dar um controlo de segurança para cada fase da pipeline.</li><li>Ter o laboratório pronto para a Aula 0.2: Linux, sistema de ficheiros e navegação.</li></ul>`}
+ ],
+ lab:{obj:"Montar o ambiente Linux que vais usar em toda a formação e publicar o teu repositório de portefólio no GitHub, autenticado por SSH.",
+  pre:"Conta no GitHub (gratuita). Cerca de 10 GB livres em disco. Permissões de administrador no teu computador.",
+  tools:"Ubuntu 24.04 LTS (ou mais recente), Git, OpenSSH, GitHub.",
+  env:"Windows: WSL2. macOS: uma VM Ubuntu (por exemplo com Multipass ou UTM). Linux: o próprio sistema.",
+  steps:[
+   {t:"Instalar o Ubuntu",v:"wsl",c:`# Windows: abre o PowerShell como administrador
+wsl --list --online
+wsl --install -d Ubuntu-24.04
+# reinicia quando pedido e cria o teu utilizador Linux`,e:"O WSL2 corre um kernel Linux real numa máquina virtual leve, integrada no Windows. O comando <code>--list --online</code> mostra as distribuições disponíveis; escolhe a LTS mais recente. No macOS, cria uma VM Ubuntu; no Linux salta este passo."},
+   {t:"Atualizar o sistema",c:`sudo apt update
+sudo apt upgrade -y`,e:"<code>apt update</code> descarrega a lista de pacotes disponíveis; <code>apt upgrade</code> instala as versões mais recentes, incluindo correções de segurança. Manter o sistema atualizado é o controlo de segurança mais básico que existe."},
+   {t:"Instalar as ferramentas base",c:`sudo apt install -y git curl ca-certificates tree
+git --version`,e:"<code>git</code> para controlo de versões, <code>curl</code> para pedidos HTTP, <code>ca-certificates</code> para validar certificados TLS e <code>tree</code> para ver estruturas de pastas."},
+   {t:"Configurar o Git",c:`git config --global user.name "O Teu Nome"
+git config --global user.email "o-teu-email@exemplo.com"
+git config --global init.defaultBranch main
+git config --global core.autocrlf input
+git config --global --list`,e:"O nome e o email ficam em cada commit. <code>core.autocrlf input</code> evita problemas de fins de linha entre Windows e Linux. O último comando confirma a configuração."},
+   {t:"Criar uma chave SSH",v:"ssh",c:`ssh-keygen -t ed25519 -C "o-teu-email@exemplo.com"
+# aceita o caminho por omissão e define uma frase-passe
+cat ~/.ssh/id_ed25519.pub`,e:"Crias um par de chaves: a privada (<code>id_ed25519</code>) nunca sai do teu computador; a pública (<code>.pub</code>) é a que mostras ao GitHub. A frase-passe protege a chave privada se alguém copiar o ficheiro. Ed25519 é o algoritmo recomendado atualmente."},
+   {t:"Registar a chave no GitHub e testar",c:`# GitHub > Settings > SSH and GPG keys > New SSH key
+# cola o conteúdo do ficheiro .pub
+ssh -T git@github.com`,e:"Na primeira ligação, confirma a impressão digital do servidor comparando-a com a publicada na documentação do GitHub. Isto protege contra ataques man-in-the-middle. O resultado esperado é uma saudação com o teu nome de utilizador."},
+   {t:"Criar o repositório de portefólio",c:`mkdir -p ~/devsecops-portfolio/{notas,labs}
+cd ~/devsecops-portfolio
+echo "# Portefólio DevSecOps" > README.md
+echo "Aula 0.1: ambiente montado" > notas/aula-0-1.md
+printf ".env\\n*.pem\\n*.key\\n" > .gitignore
+git init
+git add .
+git commit -m "Aula 0.1: estrutura inicial do portefólio"
+tree -a -I .git`,e:"O <code>.gitignore</code> diz ao Git para nunca seguir ficheiros que costumam conter segredos. É o teu primeiro controlo preventivo."},
+   {t:"Publicar no GitHub",c:`# no GitHub cria um repositório PRIVADO e VAZIO chamado devsecops-portfolio
+git remote add origin git@github.com:TEU_UTILIZADOR/devsecops-portfolio.git
+git push -u origin main`,e:"Cria o repositório vazio (sem README) para evitar conflitos no primeiro push. Fica privado: vais tornar público só o que quiseres mostrar em entrevistas."},
+   {t:"Primeira verificação de segredos",c:`grep -rniE "password|secret|api_key|token" --exclude-dir=.git .
+echo "Código de saída: $?"`,e:"É uma versão manual e muito simples do que o Gitleaks faz na Aula 2.5. Código de saída 1 significa que não houve resultados. Repara que não pesquisas o <code>.git</code>; mais tarde vais ver porque o histórico também tem de ser analisado."}
+  ],
+  expected:"O comando <code>ssh -T git@github.com</code> responde com o teu utilizador, o repositório aparece no GitHub com README, .gitignore e a pasta notas, e a pesquisa de segredos não devolve resultados.",
+  issues:[["O WSL diz que a virtualização não está ativa","Ativa a virtualização (Intel VT-x ou AMD-V) na BIOS/UEFI e corre <code>wsl --install</code> de novo."],["<code>Permission denied (publickey)</code>","A chave não está no GitHub ou não é a carregada. Confirma com <code>ssh -vT git@github.com</code> que ficheiro é usado."],["O push é rejeitado","Criaste o repositório no GitHub com README. Corre <code>git pull --rebase origin main</code> e repete o push."],["<code>git push</code> pede utilizador e password","O remote está em HTTPS. Muda para SSH com <code>git remote set-url origin git@github.com:TEU_UTILIZADOR/devsecops-portfolio.git</code>."]]
+ },
+ ex:[
+  {id:"e1",lvl:"Básico",q:"Desenha (em texto ou papel) as oito fases do ciclo DevOps e escreve, para cinco delas, um controlo de segurança que lá colocarias e porquê.",sol:"Exemplo: Code: secret scanning em pre-commit (os segredos não chegam a sair do computador). Build: SCA, porque a maioria do código vem de dependências. Test: DAST contra a app num ambiente de teste. Deploy: verificar a assinatura da imagem, para garantir que é a que a pipeline construiu. Monitor: alertas de comportamento anómalo, porque há problemas que só se veem em runtime. O importante é a justificação: cada controlo responde a um risco daquela fase."},
+  {id:"e2",lvl:"Intermédio",q:"Uma startup de 8 developers faz deploy manual a partir do portátil de um deles. Há ficheiros .env com credenciais da base de dados no repositório. Não há testes automáticos. Propõe os 5 primeiros controlos que implementavas, por ordem, e justifica a ordem.",sol:"Ordem razoável: 1) Rodar imediatamente as credenciais expostas e remover os .env (o risco já existe, está ativo). 2) .gitignore e secret scanning no pre-commit e na pipeline, para não voltar a acontecer. 3) Pipeline de CI com build e testes, para deixar de depender de um portátil. 4) Deploy só pela pipeline, com credenciais guardadas no gestor de segredos da plataforma e permissões mínimas. 5) Proteção do ramo principal com pull request obrigatório e revisão. A lógica: primeiro conter o risco ativo, depois prevenir a repetição, depois criar o caminho automatizado e só então endurecê-lo."},
+  {id:"e3",lvl:"Avançado",q:"Analisa o caso Codecov (2021). Que fragilidades nas pipelines dos clientes tornaram o ataque eficaz? Propõe três controlos que teriam evitado ou limitado o impacto.",sol:"Fragilidades: as pipelines descarregavam e executavam um script remoto sem verificar a integridade (o padrão curl | bash); as pipelines tinham muitas credenciais de longa duração em variáveis de ambiente; a pipeline podia enviar dados para qualquer destino na internet. Controlos: 1) verificar checksum ou assinatura de tudo o que se descarrega, ou fixar versões; 2) expor a cada job só os segredos de que precisa, de preferência credenciais de curta duração via OIDC (Módulo 8); 3) restringir o tráfego de saída dos runners. Bónus: monitorizar o uso das credenciais para detetar acessos estranhos."}
+ ],
+ quiz:[
+  {q:"Qual era o principal problema que o DevOps procurou resolver?",o:["A falta de linguagens de programação modernas","A separação entre desenvolvimento e operações, com objetivos opostos e entregas raras e arriscadas","O custo das licenças de software","A ausência de testes unitários"],a:1,x:"O DevOps nasce da tensão entre quem quer entregar mudanças e quem quer estabilidade. Junta as duas responsabilidades e usa automação para entregas pequenas e frequentes.",tag:"DevOps"},
+  {q:"Em Continuous Delivery, quem decide o deploy em produção?",o:["A pipeline, sempre de forma automática","Uma pessoa, que aprova; o software está sempre pronto a lançar","A equipa de segurança, no fim do projeto","Ninguém, porque não há deploy"],a:1,x:"Em Continuous Delivery o deploy em produção é um passo aprovado por uma pessoa. Em Continuous Deployment não há aprovação humana.",tag:"CI/CD"},
+  {q:"O que significa shift left?",o:["Mover os servidores para a cloud","Fazer as verificações de segurança mais cedo no ciclo de desenvolvimento","Usar só ferramentas open source","Dar mais permissões aos developers"],a:1,x:"Na linha do tempo do ciclo, a esquerda é o início. Verificar cedo reduz custo e esforço de correção.",tag:"Shift left"},
+  {q:"Porque é que shift left não basta?",o:["Porque é demasiado caro","Porque há problemas que só aparecem em runtime, o que exige monitorização em produção","Porque os developers não sabem segurança","Porque as ferramentas SAST não funcionam"],a:1,x:"Configurações do ambiente, abuso de credenciais ou ataques reais só se observam em produção. Daí o complemento de shift right.",tag:"Shift left"},
+  {q:"Que controlo encaixa melhor na fase de pre-commit?",o:["Scan de vulnerabilidades da imagem Docker","Deteção de segredos antes de o commit ser criado","Testes dinâmicos contra a aplicação a correr","Verificação da assinatura no deploy"],a:1,x:"No pre-commit o código ainda está no computador do developer. Detetar segredos aí impede que entrem no histórico do Git.",tag:"Controlos"},
+  {q:"O que é um security gate?",o:["Uma firewall à frente da pipeline","Um ponto onde a pipeline pára se um controlo encontrar algo acima do limite definido","Um tipo de chave SSH","Uma reunião de aprovação semanal"],a:1,x:"Um gate transforma um resultado de segurança numa decisão automática: passa ou falha.",tag:"Controlos"},
+  {q:"No caso Codecov, o que tornou o ataque tão eficaz?",o:["Uma password fraca no site da empresa","Pipelines que executavam um script remoto sem verificar integridade e tinham credenciais acessíveis","Um erro no kernel Linux","Ataques de phishing aos clientes"],a:1,x:"O script modificado corria dentro de milhares de pipelines e lia as variáveis de ambiente com credenciais.",tag:"Casos reais"},
+  {q:"Interpreta: um colega apagou um ficheiro com uma chave de API e fez commit. O problema ficou resolvido?",o:["Sim, o ficheiro já não existe","Não: a chave continua no histórico do Git e tem de ser revogada e substituída","Sim, se o repositório for privado","Só se fizer git push --force"],a:1,x:"O Git guarda todas as versões anteriores. Qualquer segredo que tenha sido committed deve ser considerado comprometido: revoga-o e cria um novo.",tag:"Segredos"},
+  {q:"Na chave SSH ed25519 que criaste, qual ficheiro entregas ao GitHub?",o:["id_ed25519","id_ed25519.pub","known_hosts","config"],a:1,x:"Entregas só a chave pública (.pub). A privada nunca sai do teu computador.",tag:"Laboratório"},
+  {q:"Desafio prático: qual destes comandos lista a configuração global do Git?",o:["git status --global","git config --global --list","git log --config","git show config"],a:1,x:"git config --global --list mostra as opções do ficheiro ~/.gitconfig.",tag:"Laboratório"}
+ ],
+ summary:`<h2>Principais conceitos</h2><ul><li>DevOps: uma equipa responsável do código à produção, com automação (CALMS).</li><li>CI, Continuous Delivery e Continuous Deployment diferem em quem decide ir para produção.</li><li>DevSecOps: controlos de segurança automáticos em cada fase e responsabilidade partilhada.</li><li>Shift left verifica cedo; shift right monitoriza em produção.</li><li>Security gate: decisão automática de passar ou falhar.</li></ul>
+<h2>Comandos importantes</h2><pre><code>wsl --install -d Ubuntu-24.04
+sudo apt update && sudo apt upgrade -y
+git config --global --list
+ssh-keygen -t ed25519 -C "email"
+ssh -T git@github.com
+git remote add origin git@github.com:TEU_UTILIZADOR/repo.git
+git push -u origin main</code></pre>
+<h2>Ferramentas usadas</h2><p>Ubuntu (WSL2 ou VM), Git, OpenSSH, GitHub.</p>
+<h2>O que tens de dominar</h2><ul><li>Explicar o que é DevSecOps sem falar de ferramentas.</li><li>Dar um controlo para cada fase da pipeline.</li><li>Saber porque é que um segredo committed é um segredo comprometido.</li></ul>
+<h2>Preparação para a Aula 0.2</h2><p>Na próxima aula estudamos o sistema de ficheiros do Linux e a navegação no terminal. Lê antes o capítulo 2 ("What is the Shell?") e o capítulo 3 ("Navigation") de <a href="https://linuxcommand.org/tlcl.php">The Linux Command Line</a>, e chega com o laboratório desta aula concluído.</p>`
+};
+const LESSONS={"0-0":L01};
+const VIDEOS={
+ devops:{t:"O que é DevOps em 15 minutos",lang:"Português (Brasil)",dur:"15 min",u:"https://www.youtube.com/watch?v=03aGcqlfP6s",why:"Reforça a secção 1: porque nasceu o DevOps e o que muda numa equipa."},
+ cicd:{t:"CI/CD Explained (TechWorld with Nana)",lang:"Inglês, com legendas automáticas",dur:"",u:"https://www.youtube.com/watch?v=AknbizcLq4w",why:"Exemplos reais de CI, Continuous Delivery e Continuous Deployment. Vê com a tabela da secção 3 ao lado."},
+ devsecops:{t:"EveryOps in 1 Minute: What is DevSecOps?",lang:"Inglês",dur:"1 min",u:"https://www.youtube.com/watch?v=INYj9Tu4GcI",why:"Resumo muito curto do porquê do shift left. Bom para fixar a ideia."},
+ devsecops2:{t:"DevSecOps: Shifting Security Left in Modern DevOps Pipelines",lang:"Inglês",dur:"",u:"https://www.youtube.com/watch?v=8s4ByoTaEhY",why:"Explica o que significa trazer a segurança para o início da pipeline. Complementa as secções 4 e 5."},
+ wsl:{t:"WSL2: Como Instalar Linux no Windows 11 (Tutorial Definitivo)",lang:"Português (Brasil)",dur:"",u:"https://www.youtube.com/watch?v=CpeM_t-In_w",why:"Mostra no ecrã a instalação do Ubuntu com WSL2, o passo 1 do laboratório."},
+ ssh:{t:"Como configurar chave SSH no GitHub (WSL2, Ubuntu)",lang:"Português (Brasil)",dur:"",u:"https://www.youtube.com/watch?v=dWj3JEpM6nQ",why:"Os passos 5 e 6 do laboratório feitos em WSL2. O vídeo usa uma versão mais antiga do Ubuntu, mas os comandos são os mesmos; usa a chave ed25519 como no laboratório."}
+};
+function vcard(k){const v=VIDEOS[k];if(!v)return '';const seen=(S.vids||{})[k];return `<div class="vcard"><a class="vthumb" href="${v.u}" aria-label="Ver no YouTube: ${esc(v.t)}"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" rx="8" fill="#0a2540"/><circle cx="80" cy="45" r="22" fill="#fff" opacity=".95"/><path d="M73 33l19 12-19 12z" fill="#0a2540"/></svg></a><div><div class="muted small">Vídeo · ${esc(v.lang)}${v.dur?' · '+v.dur:''}</div><a class="vtitle" href="${v.u}">${esc(v.t)}</a><p class="small" style="margin:.3em 0 .5em">${esc(v.why)}</p><label class="small row" style="gap:8px;cursor:pointer"><input type="checkbox" data-vid="${k}" ${seen?'checked':''}> Já vi este vídeo</label></div></div>`}
+const withVideos=s=>s.replace(/\[\[video:(\w+)\]\]/g,(_,k)=>vcard(k));
+
+
+const LIB=[
+ ["Referências gerais",[["OWASP DevSecOps Guideline","https://owasp.org/www-project-devsecops-guideline/"],["OWASP Top 10","https://owasp.org/www-project-top-ten/"],["OWASP Cheat Sheet Series","https://cheatsheetseries.owasp.org/"],["NIST SSDF","https://csrc.nist.gov/projects/ssdf"],["SLSA","https://slsa.dev/"],["CNCF","https://www.cncf.io/"]]],
+ ["Linux e Git",[["The Linux Command Line (livro gratuito)","https://linuxcommand.org/tlcl.php"],["Microsoft: instalar o WSL","https://learn.microsoft.com/windows/wsl/install"],["Pro Git","https://git-scm.com/book"],["GitHub: SSH","https://docs.github.com/en/authentication/connecting-to-github-with-ssh"]]],
+ ["CI/CD",[["GitHub Actions","https://docs.github.com/en/actions"],["GitLab CI/CD","https://docs.gitlab.com/ci/"],["Jenkins","https://www.jenkins.io/doc/"]]],
+ ["Ferramentas de segurança",[["Semgrep","https://semgrep.dev/docs/"],["SonarQube","https://docs.sonarsource.com/"],["OWASP ZAP","https://www.zaproxy.org/docs/"],["Gitleaks","https://github.com/gitleaks/gitleaks"],["Trivy","https://trivy.dev/"],["Checkov","https://www.checkov.io/"],["Sigstore e Cosign","https://docs.sigstore.dev/"]]],
+ ["Containers e infraestrutura",[["Docker","https://docs.docker.com/"],["Kubernetes","https://kubernetes.io/docs/"],["Terraform","https://developer.hashicorp.com/terraform/docs"],["Vault","https://developer.hashicorp.com/vault/docs"]]]
+];
+
+/* ================= ESTADO E PERSISTÊNCIA ================= */
+const blank=()=>({v:1,units:{},vids:{},done:{},quiz:{},slide:{},labs:{},ex:{},projects:{},last:"painel",days:[]});
+let S=blank();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{const raw=localStorage.getItem('dso-academia');if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+let dbRef=null,saving=false,again=false,timer=null;
+const syncEl=document.getElementById('sync');
+function touchDay(){const d=new Date().toISOString().slice(0,10);if(!S.days.includes(d))S.days.push(d)}
+function save(){touchDay();try{localStorage.setItem('dso-academia',JSON.stringify(S))}catch(e){}clearTimeout(timer);timer=setTimeout(push,800)}
+async function push(){if(!dbRef)return;if(saving){again=true;return}saving=true;try{await dbRef.set(JSON.parse(JSON.stringify(S)));syncEl.textContent='Progresso guardado na tua conta'}catch(e){syncEl.textContent='Não foi possível guardar na conta; guardado neste browser'}saving=false;if(again){again=false;push()}}
+(async()=>{
+ const to=setTimeout(()=>{if(!dbRef)syncEl.textContent='Guardado só neste browser'},10000);
+ try{
+  if(!window.claude||!window.claude.use){clearTimeout(to);syncEl.textContent='Guardado só neste browser';return}
+  const db=await window.claude.use('db');
+  if(!db){clearTimeout(to);syncEl.textContent='Guardado só neste browser';return}
+  const ref=db.doc('progress/state');
+  const snap=await ref.get();clearTimeout(to);dbRef=ref;
+  if(snap.exists){const remote=snap.data();S=Object.assign(blank(),JSON.parse(JSON.stringify(remote)));try{localStorage.setItem('dso-academia',JSON.stringify(S))}catch(e){}route()}
+  else if(Object.keys(S.done).length||Object.keys(S.quiz).length){push()}
+  syncEl.textContent='Progresso guardado na tua conta';
+ }catch(e){clearTimeout(to);syncEl.textContent='Guardado só neste browser'}
+})();
+
+/* ================= CALENDÁRIO ================= */
+const ALL=[];
+{let w=0,slot=0;const add=(m,i)=>{const d=new Date(START);d.setDate(d.getDate()+w*7+(slot?4:0));ALL.push({id:m.id+'-'+i,m:m.id,i,t:m.ls[i],date:d});if(slot){slot=0;w++}else slot=1};
+ for(const m of MODULES){m.ls.forEach((_,i)=>add(m,i));if(m.p){if(slot){slot=0;w++}m.pweek=new Date(START.getTime()+w*7*864e5);w++}}}
+const fmt=d=>d.toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'});
+const num=l=>l.m+'.'+(l.i+1);
+const best=id=>Math.max(-1,...(S.quiz[id]||[]).map(a=>a.score));
+
+/* ================= VISTAS ================= */
+const main=document.getElementById('main');
+let cur={lesson:null,tab:'intro'};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+
+const UNITS=[['intro','Introdução',10],['teoria','Teoria',40],['slides','Slides',20],['lab','Laboratório',60],['ex','Exercícios',30],['teste','Avaliação',15],['resumo','Resumo',10]];
+const LMIN=UNITS.reduce((a,u)=>a+u[2],0);
+const hm=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'')):m+' min';
+const ICO={
+ intro:'<path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 5v.01M12 11v5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ teoria:'<path d="M5 4h10l4 4v12H5zM9 12h6M9 16h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+ slides:'<rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 9l4 2-4 2z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="2"/>',
+ lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+ ex:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+ teste:'<rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ resumo:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ play:'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/>'
+};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const TH=[["#0a2540","#8fd3ff"],["#123d6b","#7be0b0"],["#2b2d6e","#ffb86b"],["#0b4a5c","#8fd3ff"],["#5a1238","#ff8fb0"],["#0b4a5c","#ffd166"],["#14365e","#a3e3ff"],["#3b2a12","#ffcf7a"],["#3a0f2b","#ff8fb0"],["#1f3b2c","#9fe6b8"],["#0a2540","#ffd166"]];
+const GLYPH=[
+ c=>`<rect x="100" y="45" width="120" height="90" rx="10" fill="none" stroke="${c}" stroke-width="6"/><path d="M118 75l20 15-20 15M148 108h34" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+ c=>`<path d="M110 90c0-22 32-22 50 0s50 22 50 0-32-22-50 0-50 22-50 0" stroke="${c}" stroke-width="8" fill="none"/>`,
+ c=>`<circle cx="130" cy="55" r="12" fill="${c}"/><circle cx="130" cy="130" r="12" fill="${c}"/><circle cx="195" cy="80" r="12" fill="${c}"/><path d="M130 67v51M195 92c0 25-65 15-65 26" stroke="${c}" stroke-width="6" fill="none"/>`,
+ c=>[0,1,2,3].map(i=>`<rect x="${80+i*44}" y="74" width="34" height="32" rx="6" fill="${i==3?c:'none'}" stroke="${c}" stroke-width="5"/>${i<3?`<path d="M${114+i*44} 90h10" stroke="${c}" stroke-width="5"/>`:''}`).join(''),
+ c=>`<path d="M160 35l50 18v35c0 30-21 50-50 58-29-8-50-28-50-58V53z" fill="none" stroke="${c}" stroke-width="7"/><path d="M140 90l14 14 26-28" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+ c=>`<path d="M115 70l45-22 45 22v50l-45 22-45-22zM115 70l45 22 45-22M160 92v50" stroke="${c}" stroke-width="6" fill="none" stroke-linejoin="round"/>`,
+ c=>`<path d="M118 120a26 26 0 015-51 36 36 0 0168 6 22 22 0 01-3 45z" stroke="${c}" stroke-width="7" fill="none" stroke-linejoin="round"/>`,
+ c=>`<rect x="105" y="72" width="60" height="36" rx="18" stroke="${c}" stroke-width="7" fill="none"/><rect x="155" y="72" width="60" height="36" rx="18" stroke="${c}" stroke-width="7" fill="none"/>`,
+ c=>`<rect x="125" y="80" width="70" height="56" rx="8" fill="none" stroke="${c}" stroke-width="7"/><path d="M138 80V65a22 22 0 0144 0v15" stroke="${c}" stroke-width="7" fill="none"/><circle cx="160" cy="106" r="7" fill="${c}"/>`,
+ c=>`<rect x="122" y="42" width="76" height="98" rx="8" fill="none" stroke="${c}" stroke-width="6"/><path d="M138 72h44M138 92h44M138 112h28" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
+ c=>`<path d="M135 48h50v30a25 25 0 01-50 0zM160 103v20M140 135h40M135 58h-15a14 14 0 0015 18M185 58h15a14 14 0 01-15 18" stroke="${c}" stroke-width="6" fill="none" stroke-linejoin="round"/>`
+];
+const thumb=m=>`<span class="node big" aria-hidden="true">${m}</span>`;
+const fmtLong=d=>d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
+const uDone=id=>Object.keys((S.units||{})[id]||{}).length;
+const lpct=id=>S.done[id]?100:Math.round(uDone(id)/UNITS.length*100);
+const curLesson=()=>ALL.find(l=>!S.done[l.id])||ALL[ALL.length-1];
+const GOALS=["Compreender a arquitetura DevSecOps","Conceber pipelines CI/CD seguras","Implementar controlos de segurança no ciclo de desenvolvimento","Identificar e corrigir vulnerabilidades","Automatizar testes de segurança (SAST, DAST, SCA)","Proteger código, dependências, containers e infraestrutura","Implementar security gates","Implementar supply chain security (SBOM, SLSA, Sigstore)","Criar processos de auditoria e monitorização","Construir uma pipeline DevSecOps completa, do commit ao deployment"];
+
+function vPainel(){
+ const done=ALL.filter(l=>S.done[l.id]).length;
+ const l=curLesson(),u=(S.tab&&S.tab[l.id])||'intro',uName=(UNITS.find(x=>x[0]===u)||UNITS[0])[1];
+ const att=Object.values(S.quiz).flat();const avg=att.length?Math.round(att.reduce((a,b)=>a+b.score,0)/att.length):null;
+ const next=ALL.filter(x=>!S.done[x.id]).slice(0,4);
+ const stages=MODULES.map(m=>{const n=m.ls.filter((_,i)=>S.done[m.id+'-'+i]).length;const st=n===m.ls.length?'ok':m.id===l.m?'run':'wait';return `<li class="stg ${st}"><a href="#formacao"><span class="node">${m.id}</span><span class="sl">${esc(m.t)}</span></a></li>`}).join('');
+ const cm=MODULES[l.m],cn=cm.ls.filter((_,i)=>S.done[cm.id+'-'+i]).length;
+ const steps=ALL.filter(x=>x.m===l.m).map(x=>{const g=S.done[x.id]?'ok':x.id===l.id?'run':LESSONS[x.id]?'avail':'prep';return `<a class="step-chip ${x.id===l.id?'cur':''}" href="#aula-${x.id}" title="${esc(x.t)}"><span class="g ${g}"></span>${num(x)}</a>`}).join('');
+ const status=LESSONS[l.id]?(lpct(l.id)?`Ficaste em ${uName.toLowerCase()}.`:'Começa pela introdução, demora cerca de 10 minutos.'):'Esta aula ainda está em preparação.';
+ const summary=`Concluíste ${done} de ${ALL.length} aulas${avg===null?'':`, com ${avg}% de média nos testes`}.${S.days.length?` Estudaste em ${S.days.length} ${S.days.length===1?'dia':'dias'}.`:''}`;
+ return `<section class="hero"><div class="wrap">
+  <p class="when">Próxima aula, ${fmtLong(l.date)}</p>
+  <h1 class="display">${esc(l.t)}</h1>
+  <p class="lead">Aula ${num(l)} de ${esc(cm.t)}. ${status}</p>
+  <div class="row"><a class="btn solid" href="#aula-${l.id}">${lpct(l.id)?'Continuar a aula':'Começar a aula'}</a><a class="btn" href="#formacao">Ver o curso</a></div>
+  <ol class="track" aria-label="Módulos do curso">${stages}</ol>
+  <div class="stage-detail"><p><strong>Módulo ${cm.id}, ${esc(cm.t)}:</strong> ${cn} de ${cm.ls.length} aulas concluídas.</p><div class="chips">${steps}</div></div>
+  <p class="summary">${summary}</p>
+ </div></section>
+ <div class="wrap"><div class="home-cols">
+  <section><h2>Calendário</h2><ol class="sched">${next.map(x=>`<li><a href="#aula-${x.id}"><span class="day"><span class="wd">${x.date.toLocaleDateString('pt-PT',{weekday:'short'}).replace('.','')}</span><span class="dn">${x.date.getDate()}</span><span class="mo">${x.date.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')}</span></span><span class="st"><b>Aula ${num(x)}</b>${esc(x.t)}${LESSONS[x.id]?'':'<span class="d2">Em preparação</span>'}</span></a></li>`).join('')}</ol></section>
+  <section><h2>Projetos</h2><ol class="projlist">${PROJECTS.map(p=>{const st=(S.projects[p.id]||{}).status||'Não iniciado';return `<li><a href="#projetos"><span class="g ${st==='Concluído'?'ok':st==='Em curso'?'run':'prep'} sq"></span><span><b>${esc(p.t)}</b><span class="d2">Depois do módulo ${p.after}. ${esc(st)}.</span></span></a></li>`}).join('')}</ol></section>
+ </div></div>`;
+}
+
+function vFormacao(){
+ const done=ALL.filter(l=>S.done[l.id]).length,pct=Math.round(done/ALL.length*100),l=curLesson();
+ return `<section class="hero"><div class="wrap">
+ <h1 class="display">DevSecOps e segurança em pipelines CI/CD</h1>
+ <p class="lead">Do primeiro terminal Linux a uma pipeline empresarial que bloqueia código inseguro antes de chegar a produção. ${ALL.length} aulas em ${MODULES.length} módulos, com laboratórios, testes e 5 projetos, ao ritmo de duas aulas por semana (terça e sábado).</p>
+ </div></section>
+ <div class="wrap"><div class="course"><div>
+ <section class="panel"><h2>O que vais aprender</h2><ul class="learn">${GOALS.map(g=>`<li>${g}</li>`).join('')}</ul></section>
+ <h2>Antes de começar</h2><p>Precisas de saber programar numa linguagem qualquer e de um computador com 10 GB livres. Linux, redes, cloud e segurança são ensinados desde o início, no módulo 0.</p>
+ <h2>Conteúdo</h2><p class="muted">Cada aula tem introdução, teoria, slides, laboratório, exercícios, avaliação e resumo. Uma aula conta como concluída quando tens 70% ou mais no teste.</p>
+ <ol class="vtrack">${MODULES.map(m=>{const n=m.ls.filter((_,i)=>S.done[m.id+'-'+i]).length;const st=n===m.ls.length?'ok':m.id===l.m?'run':'wait';return `<li class="vstg ${st}"><details ${m.id===l.m?'open':''}><summary><span class="node">${m.id}</span><span><strong>${esc(m.t)}</strong><span class="sub">${m.ls.length} aulas, cerca de ${hm(m.ls.length*LMIN)}${n?`, ${n} concluídas`:''}</span></span></summary>
+  <div class="jobs">${ALL.filter(x=>x.m===m.id).map(x=>{const g=S.done[x.id]?'ok':LESSONS[x.id]?(lpct(x.id)?'run':'avail'):'prep';const label=S.done[x.id]?'Concluída':LESSONS[x.id]?(lpct(x.id)?lpct(x.id)+'% feita':'Disponível'):'Em preparação';return `${LESSONS[x.id]?`<a class="job" href="#aula-${x.id}">`:'<div class="job off">'}<span class="g ${g}" title="${label}"></span><span><b>${num(x)}</b> ${esc(x.t)}<span class="d2">${label}</span></span><span class="d">${fmt(x.date)}</span>${LESSONS[x.id]?'</a>':'</div>'}`}).join('')}
+  ${m.p?`<a class="job proj" href="#projetos"><span class="g prep sq"></span><span><b>P${m.p}</b> Projeto: ${esc(PROJECTS[m.p-1].t)}</span><span class="d">semana de ${fmt(m.pweek)}</span></a>`:''}</div>
+ </details></li>`}).join('')}</ol>
+ </div><aside class="sticky"><div class="panel"><p class="muted" style="margin:0">Concluído</p><div class="pctbig">${pct}%</div><div class="bar" style="margin:8px 0 16px"><i style="width:${pct}%"></i></div><a class="btn solid" style="width:100%" href="#aula-${l.id}">${lpct(l.id)?'Continuar a aula '+num(l):'Começar a aula '+num(l)}</a></div></aside></div></div>`;
+}
+
+function vAula(id){
+ const l=ALL.find(x=>x.id===id);if(!l)return vFormacao();
+ const C=LESSONS[id];
+ if(!C)return `<div class="wrap"><p class="small muted"><a href="#formacao">Curso</a> / Módulo ${l.m}</p><div class="panel"><h1>Aula ${num(l)}: ${esc(l.t)}</h1><p>Esta aula ainda está em preparação. As aulas são desenvolvidas uma de cada vez, à medida que concluis as anteriores, para ajustar o nível aos teus resultados.</p><p class="muted">Agendada para ${fmt(l.date)}. Quando terminares a aula anterior, pede ao Claude a Aula ${num(l)}.</p><a class="btn" href="#formacao">Voltar ao curso</a></div></div>`;
+ cur.lesson=id;
+ S.units=S.units||{};S.units[id]=S.units[id]||{};
+ if(!S.units[id][cur.tab]){S.units[id][cur.tab]=1;save()}
+ const ui=Math.max(0,UNITS.findIndex(u=>u[0]===cur.tab)),U=UNITS[ui],prev=UNITS[ui-1],nextU=UNITS[ui+1];
+ const nextL=ALL[ALL.findIndex(x=>x.id===id)+1];
+ const gate=S.done[id]?'<span class="tag ok">Aula concluída</span>':best(id)>=70?`<button class="btn solid" data-act="done" style="width:100%">Marcar aula como concluída</button>`:`<span class="tag warn">Para concluir: 70% ou mais na avaliação (melhor resultado: ${best(id)<0?'sem tentativas':best(id)+'%'})</span>`;
+ return `<div class="wrap"><p class="small muted"><a href="#formacao">Curso</a> / Módulo ${l.m}: ${esc(MODULES[l.m].t)}</p><h1>Aula ${num(l)}: ${esc(l.t)}</h1>
+ <div class="player"><div>
+  <div class="lcard"><div class="uhead">${ico(U[0])} Parte ${ui+1} de ${UNITS.length}: ${U[1]}, cerca de ${hm(U[2])}</div><div id="tabc">${tabContent(id,C)}</div></div>
+  <div class="pnav">${prev?`<button class="btn" data-tab="${prev[0]}">Anterior: ${prev[1]}</button>`:'<span></span>'}${nextU?`<button class="btn solid" data-tab="${nextU[0]}">Seguinte: ${nextU[1]}</button>`:nextL?`<a class="btn solid" href="#aula-${nextL.id}">Ir para a aula seguinte</a>`:''}</div>
+ </div>
+ <aside class="sticky"><div class="card" style="padding:14px"><div class="row" style="justify-content:space-between;padding:4px 8px 10px"><strong>Conteúdo da aula</strong><span class="muted small">${uDone(id)}/${UNITS.length}</span></div><div class="bar" style="margin:0 8px 10px"><i style="width:${lpct(id)}%"></i></div>
+  ${UNITS.map(([k,t,m])=>`<button class="unit ${cur.tab===k?'on':''}" data-tab="${k}"><span class="g ${S.units[id][k]?'ok':(cur.tab===k?'run':'avail')}"></span><span>${t}</span><span class="muted small">${hm(m)}</span></button>`).join('')}
+  <div style="padding:12px 8px 4px">${gate}</div></div>
+  <div class="card" style="margin-top:14px"><strong>Neste módulo</strong>${ALL.filter(x=>x.m===l.m).slice(0,6).map(x=>`<div class="les" style="padding-inline:0"><span class="g ${S.done[x.id]?'ok':x.id===id?'run':LESSONS[x.id]?'avail':'prep'}"></span><span class="small">${x.id===id?'<strong>':''}${num(x)} ${esc(x.t)}${x.id===id?'</strong>':''}</span><span></span></div>`).join('')}<a class="small" href="#formacao">Ver todo o conteúdo</a></div>
+ </aside></div></div>`;
+}
+
+function wrapView(f){return ()=>`<div class="wrap">${f()}</div>`}
+
+function tabContent(id,C){
+ const t=cur.tab;
+ if(t==='intro')return C.intro;
+ if(t==='teoria')return withVideos(C.theory);
+ if(t==='resumo')return C.summary;
+ if(t==='slides'){const n=Math.min(S.slide[id]||0,C.slides.length-1);return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="muted" id="sn">Slide ${n+1} de ${C.slides.length}</span><span class="row"><button class="btn" data-act="prev">Anterior</button><button class="btn" data-act="next">Seguinte</button></span></div>
+  <div class="deck" id="deck" tabindex="0" aria-label="Apresentação; usa as setas para navegar">${C.slides.map(s=>`<section class="slide"><div class="k">${s.k}</div><h3>${s.t}</h3>${s.b}</section>`).join('')}</div><p class="muted small">Usa as setas do teclado ou desliza. A posição fica guardada para retomares mais tarde.</p>`}
+ if(t==='lab'){const L=C.lab,chk=S.labs[id]||{};const n=L.steps.filter((_,i)=>chk[i]).length;return `<h2>Objetivo</h2><p>${L.obj}</p><div class="two"><div><h3>Pré-requisitos</h3><p>${L.pre}</p></div><div><h3>Ferramentas</h3><p>${L.tools}</p></div><div><h3>Ambiente</h3><p>${L.env}</p></div></div>
+  <div class="row" style="margin-top:16px"><div style="flex:1"><div class="bar"><i style="width:${n/L.steps.length*100}%"></i></div></div><span class="muted small">${n} de ${L.steps.length} passos</span></div>
+  ${L.steps.map((s,i)=>`<div class="step"><label class="chk"><input type="checkbox" data-step="${i}" ${chk[i]?'checked':''}> Passo ${i+1}: ${s.t}</label><pre><button class="btn copy" data-copy="${i}">Copiar</button><code>${esc(s.c)}</code></pre><p class="muted small">${s.e}</p>${s.v?vcard(s.v):''}</div>`).join('')}
+  <h2>Resultado esperado</h2><p>${L.expected}</p><h2>Problemas comuns</h2><div class="scroll"><table class="stack"><thead><tr><th>Sintoma</th><th>Solução</th></tr></thead><tbody>${L.issues.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`}
+ if(t==='ex')return `<p class="muted">Tenta primeiro. A solução proposta só fica disponível depois de escreveres e guardares a tua resposta.</p>${C.ex.map(e=>{const a=S.ex[id+'/'+e.id]||'';return `<div class="q"><span class="tag ${e.lvl==='Avançado'?'warn':e.lvl==='Intermédio'?'go':''}">${e.lvl}</span><p><strong>${e.q}</strong></p><label class="muted small" for="t-${e.id}">A tua resposta</label><textarea id="t-${e.id}" data-ex="${e.id}">${esc(a)}</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="saveex" data-id="${e.id}">Guardar resposta</button><button class="btn" data-act="sol" data-id="${e.id}" ${a.trim().length<40?'disabled':''}>Ver solução proposta</button></div><div id="sol-${e.id}"></div></div>`}).join('')}`;
+ if(t==='teste'){const hist=S.quiz[id]||[];return `<p class="muted">${C.quiz.length} perguntas: escolha múltipla, interpretação e desafio prático. Precisas de 70% para concluir a aula. As correções aparecem depois de submeteres.</p>
+  <form id="quiz">${C.quiz.map((q,i)=>`<fieldset class="q" style="border:1px solid var(--line)"><legend><strong>${i+1}. ${q.q}</strong></legend>${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> <span>${esc(o)}</span></label>`).join('')}<div id="fb${i}"></div></fieldset>`).join('')}
+  <div class="row"><button class="btn pink" type="submit">Submeter respostas</button><span id="score" class="big" style="font-size:28px"></span></div></form>
+  ${hist.length?`<h3>Histórico</h3><div class="scroll"><table><thead><tr><th>Data</th><th>Resultado</th></tr></thead><tbody>${hist.slice().reverse().map(h=>`<tr><td>${new Date(h.date).toLocaleString('pt-PT')}</td><td>${h.score}%</td></tr>`).join('')}</tbody></table></div>`:''}`}
+ return '';
+}
+
+function vLabs(){
+ const ls=ALL.filter(l=>LESSONS[l.id]);
+ return `<h1>Laboratórios</h1><p class="muted">Cada laboratório corre na tua máquina, num ambiente controlado. Marca cada passo à medida que o executas.</p>
+ ${ls.map(l=>{const L=LESSONS[l.id].lab,c=S.labs[l.id]||{},n=L.steps.filter((_,i)=>c[i]).length;return `<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Aula ${num(l)}: ${esc(l.t)}</h3><p class="muted small">${L.obj}</p><div class="row"><div style="flex:1"><div class="bar"><i style="width:${n/L.steps.length*100}%"></i></div></div><span class="small">${n}/${L.steps.length}</span><a class="btn" href="#aula-${l.id}" data-goto="lab">Abrir laboratório</a></div></div>`}).join('')}
+ <p class="muted small">Os laboratórios das próximas aulas aparecem aqui quando as aulas forem desenvolvidas.</p>`;
+}
+
+function vTestes(){
+ const rows=[];const wrongTags={};
+ for(const [id,h] of Object.entries(S.quiz)){const l=ALL.find(x=>x.id===id);h.forEach(a=>rows.push({l,a}));const last=h[h.length-1];(last.wrong||[]).forEach(t=>wrongTags[t]=(wrongTags[t]||0)+1)}
+ const tags=Object.entries(wrongTags).sort((a,b)=>b[1]-a[1]);
+ return `<h1>Testes</h1><div class="grid"><div class="card"><div class="muted small">Tentativas</div><div class="big">${rows.length}</div></div><div class="card"><div class="muted small">Melhor média por aula</div><div class="big">${Object.keys(S.quiz).length?Math.round(Object.keys(S.quiz).reduce((a,id)=>a+best(id),0)/Object.keys(S.quiz).length)+'%':'–'}</div></div></div>
+ <h2>Matérias a rever</h2>${tags.length?`<p>Com base nos erros da última tentativa de cada teste:</p><div class="row">${tags.map(([t,n])=>`<span class="tag warn">${esc(t)} (${n})</span>`).join('')}</div>`:'<p class="muted">Ainda não há erros registados. Faz o teste da aula para veres aqui o que precisas de rever.</p>'}
+ <h2>Testes disponíveis</h2>${ALL.filter(l=>LESSONS[l.id]).map(l=>`<div class="les"><span class="n">${num(l)}</span><span>${esc(l.t)}</span><span class="act"><span class="tag ${best(l.id)>=70?'ok':''}">${best(l.id)<0?'Por fazer':'Melhor: '+best(l.id)+'%'}</span> <a class="btn" href="#aula-${l.id}" data-goto="teste">Fazer teste</a></span></div>`).join('')}
+ ${rows.length?`<h2>Histórico completo</h2><div class="scroll"><table class="stack"><thead><tr><th>Aula</th><th>Data</th><th>Resultado</th></tr></thead><tbody>${rows.sort((x,y)=>y.a.date-x.a.date).map(r=>`<tr><td>${num(r.l)} ${esc(r.l.t)}</td><td>${new Date(r.a.date).toLocaleString('pt-PT')}</td><td>${r.a.score}%</td></tr>`).join('')}</tbody></table></div>`:''}`;
+}
+
+function vProjetos(){
+ return `<h1>Projetos integradores</h1><p class="muted">Cada projeto simula trabalho real de uma equipa de engenharia. O enunciado completo (arquitetura, configurações, testes e critérios de avaliação detalhados) é entregue quando chegares ao módulo correspondente. Regista aqui o estado e as tuas evidências: links para o repositório, notas, decisões.</p>
+ ${PROJECTS.map(p=>{const s=S.projects[p.id]||{};return `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Projeto ${p.id}: ${esc(p.t)}</h2><span class="tag">depois do Módulo ${p.after}</span></div><p>${esc(p.d)}</p><h3>Requisitos mínimos</h3><ul>${p.req.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+ <div class="two"><div><label class="small muted" for="ps${p.id}">Estado</label><select id="ps${p.id}" data-pst="${p.id}">${['Não iniciado','Em curso','Concluído'].map(o=>`<option ${(s.status||'Não iniciado')===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
+ <label class="small muted" for="pn${p.id}" style="display:block;margin-top:10px">Evidências e documentação</label><textarea id="pn${p.id}" data-pnote="${p.id}" placeholder="Link do repositório, capturas descritas, decisões técnicas">${esc(s.notes||'')}</textarea></div>`}).join('')}`;
+}
+
+function vBiblioteca(){
+ const cmds=Object.entries(LESSONS).flatMap(([id,c])=>c.lab.steps.map(s=>({id,t:s.t,c:s.c})));
+ return `<h1>Biblioteca</h1><p class="muted">Documentação oficial, comandos das aulas e cópia de segurança do progresso.</p>
+ <label class="small muted" for="libq">Pesquisar</label><input type="text" id="libq" placeholder="por exemplo: ssh, docker, owasp">
+ <div class="grid" style="margin-top:16px" id="liblinks">${LIB.map(([g,ls])=>`<div class="card"><h3 style="margin-top:0">${g}</h3><ul style="padding-left:18px;margin:0">${ls.map(([n,u])=>`<li data-s="${esc((n+' '+g).toLowerCase())}"><a href="${u}">${n}</a></li>`).join('')}</ul></div>`).join('')}</div>
+ <h2>Comandos das aulas</h2><div id="libcmds">${cmds.map((c,i)=>`<div data-s="${esc((c.t+' '+c.c).toLowerCase())}"><h3>${esc(c.t)} <span class="tag">Aula ${num(ALL.find(x=>x.id===c.id))}</span></h3><pre><button class="btn copy" data-lcopy="${i}">Copiar</button><code>${esc(c.c)}</code></pre></div>`).join('')}</div>
+ <h2>Slides e apontamentos</h2>${Object.keys(LESSONS).map(id=>{const l=ALL.find(x=>x.id===id);return `<div class="les"><span class="n">${num(l)}</span><span>${esc(l.t)}</span><span class="act"><a class="btn" href="#aula-${id}" data-goto="slides">Slides</a> <a class="btn" href="#aula-${id}" data-goto="resumo">Resumo</a></span></div>`}).join('')}
+ <h2>Cópia de segurança do progresso</h2><p class="muted small">O progresso fica guardado na tua conta. Se quiseres uma cópia, copia o texto abaixo; para restaurar, cola uma cópia e carrega em Restaurar.</p>
+ <div class="row"><button class="btn" data-act="exp">Copiar progresso</button><button class="btn" data-act="imp">Restaurar a partir do texto</button></div><textarea id="bk" style="margin-top:10px" placeholder="Cola aqui uma cópia para restaurar"></textarea>`;
+}
+
+/* ================= ROUTER E EVENTOS ================= */
+const navLinks=[...document.querySelectorAll('#nav a')];
+let pendingTab=null;
+function route(){
+ const h=(location.hash||'#'+(S.last||'painel')).slice(1);
+ let v='painel',html;
+ if(h.startsWith('aula-')){const id=h.slice(5);if(cur.lesson!==id){cur.lesson=id;cur.tab=(S.tab&&S.tab[id])||'intro'}if(pendingTab){cur.tab=pendingTab;pendingTab=null}html=vAula(id);v='formacao'}
+ else{v=['painel','formacao','laboratorios','testes','projetos','biblioteca'].includes(h)?h:'painel';html={painel:vPainel,formacao:vFormacao,laboratorios:wrapView(vLabs),testes:wrapView(vTestes),projetos:wrapView(vProjetos),biblioteca:wrapView(vBiblioteca)}[v]()}
+ main.innerHTML=html;navLinks.forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(S.last!==h){S.last=h;save()}
+ afterRender();
+}
+function afterRender(){
+ const deck=document.getElementById('deck');
+ if(deck){const id=cur.lesson,n=S.slide[id]||0;requestAnimationFrame(()=>{deck.scrollLeft=deck.clientWidth*n+16*n});let t2;deck.addEventListener('scroll',()=>{clearTimeout(t2);t2=setTimeout(()=>{const i=Math.round(deck.scrollLeft/(deck.clientWidth+16));const sn=document.getElementById('sn');if(sn)sn.textContent='Slide '+(i+1)+' de '+deck.children.length;if(S.slide[id]!==i){S.slide[id]=i;save()}},150)})}
+}
+function goSlide(d){const deck=document.getElementById('deck');if(!deck)return;const i=Math.max(0,Math.min(deck.children.length-1,Math.round(deck.scrollLeft/(deck.clientWidth+16))+d));deck.children[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(cur.tab==='slides'&&document.getElementById('deck')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){e.preventDefault();goSlide(1)}if(e.key==='ArrowLeft'){e.preventDefault();goSlide(-1)}}});
+document.addEventListener('click',async e=>{
+ const g=e.target.closest('[data-goto]');if(g){pendingTab=g.dataset.goto;if(location.hash===g.getAttribute('href')){e.preventDefault();route()}return}
+ const tb=e.target.closest('[data-tab]');if(tb){cur.tab=tb.dataset.tab;S.tab=S.tab||{};S.tab[cur.lesson]=cur.tab;save();route();scrollTo(0,0);return}
+ const b=e.target.closest('[data-act]');
+ const cp=e.target.closest('[data-copy],[data-lcopy]');
+ if(cp){let txt;if(cp.dataset.copy!==undefined)txt=LESSONS[cur.lesson].lab.steps[+cp.dataset.copy].c;else{const cmds=Object.values(LESSONS).flatMap(c=>c.lab.steps.map(s=>s.c));txt=cmds[+cp.dataset.lcopy]}try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(err){toast('Seleciona o texto e copia manualmente')}return}
+ if(!b)return;const a=b.dataset.act,C=LESSONS[cur.lesson];
+ if(a==='prev')goSlide(-1);
+ if(a==='next')goSlide(1);
+ if(a==='done'){S.done[cur.lesson]=Date.now();save();toast('Aula concluída');route()}
+ if(a==='saveex'){const ta=document.querySelector(`[data-ex="${b.dataset.id}"]`);S.ex[cur.lesson+'/'+b.dataset.id]=ta.value;save();toast('Resposta guardada');document.querySelector(`[data-act="sol"][data-id="${b.dataset.id}"]`).disabled=ta.value.trim().length<40}
+ if(a==='sol'){const ex=C.ex.find(x=>x.id===b.dataset.id);document.getElementById('sol-'+ex.id).innerHTML=`<div class="fb ok"><strong>Solução proposta.</strong> ${ex.sol}<br><span class="muted small">Compara com a tua: se a tua ordem ou justificação for diferente mas bem fundamentada, também está certa.</span></div>`}
+ if(a==='exp'){try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Progresso copiado')}catch(err){document.getElementById('bk').value=JSON.stringify(S);toast('Copia o texto da caixa')}}
+ if(a==='imp'){try{const o=JSON.parse(document.getElementById('bk').value);if(typeof o!=='object'||!o.done)throw 0;S=Object.assign(blank(),o);save();toast('Progresso restaurado');route()}catch(err){toast('O texto não é uma cópia válida')}}
+});
+document.addEventListener('change',e=>{
+ const st=e.target.closest('[data-step]');if(st){S.labs[cur.lesson]=S.labs[cur.lesson]||{};S.labs[cur.lesson][st.dataset.step]=st.checked;save();const y=scrollY;route();scrollTo(0,y);return}
+ const vd=e.target.closest('[data-vid]');if(vd){S.vids=S.vids||{};S.vids[vd.dataset.vid]=vd.checked;save();toast(vd.checked?'Vídeo marcado como visto':'Marcação removida');return}
+ const ps=e.target.closest('[data-pst]');if(ps){S.projects[ps.dataset.pst]=Object.assign(S.projects[ps.dataset.pst]||{},{status:ps.value});save();toast('Estado guardado')}
+});
+let nt;document.addEventListener('input',e=>{
+ const pn=e.target.closest('[data-pnote]');if(pn){clearTimeout(nt);nt=setTimeout(()=>{S.projects[pn.dataset.pnote]=Object.assign(S.projects[pn.dataset.pnote]||{},{notes:pn.value});save()},700)}
+ const ex=e.target.closest('[data-ex]');if(ex){const s=document.querySelector(`[data-act="sol"][data-id="${ex.dataset.ex}"]`);if(s&&!S.ex[cur.lesson+'/'+ex.dataset.ex])s.disabled=true}
+ if(e.target.id==='libq'){const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#liblinks [data-s],#libcmds [data-s]').forEach(el=>el.style.display=!q||el.dataset.s.includes(q)?'':'none')}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='quiz')return;e.preventDefault();const C=LESSONS[cur.lesson];let ok=0;const wrong=[];
+ C.quiz.forEach((q,i)=>{const r=e.target.querySelector(`input[name=q${i}]:checked`);const right=r&&+r.value===q.a;if(right)ok++;else wrong.push(q.tag);document.getElementById('fb'+i).innerHTML=`<div class="fb ${right?'ok':'no'}"><strong>${right?'Certo.':r?'Errado.':'Sem resposta.'}</strong> Resposta correta: ${esc(q.o[q.a])}. ${q.x}</div>`});
+ const score=Math.round(ok/C.quiz.length*100);S.quiz[cur.lesson]=(S.quiz[cur.lesson]||[]).concat([{date:Date.now(),score,wrong}]);save();
+ document.getElementById('score').textContent=score+'%';toast(score>=70?'Aprovado: já podes concluir a aula':'Abaixo de 70%: revê os tópicos assinalados e tenta de novo');
+ const top=document.querySelector('aside .tag.warn');if(top&&score>=70){const btn=document.createElement('button');btn.className='btn solid';btn.dataset.act='done';btn.textContent='Marcar aula como concluída';top.replaceWith(btn)}
+});
+route();
+}
+</script>
+</body>
+</html>
