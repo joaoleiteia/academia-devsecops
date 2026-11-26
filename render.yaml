@@ -1,0 +1,22 @@
+# Render (plano gratuito): serviço web Docker. A base de dados é Postgres gratuito na Neon.
+# As variáveis com sync:false são pedidas no painel do Render ao criar o serviço.
+services:
+  - type: web
+    name: academia-devsecops
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: APP_USER
+        value: joao
+      - key: APP_PASSWORD
+        sync: false
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
